@@ -95,9 +95,7 @@ window.createTreeFullscreen = function ({ growth, toast }) {
     put(far, 296, 24);              // 远列：更外、上下错开，像树枝分叉
     return out;
   }
-  /* 连线上的小挂饰：梅花 / 小灯笼，位置压在贝塞尔曲线上，随画幅一起缩放 */
-  const PLUM = `<g fill="#e9b6c4"><circle cx="0" cy="-8" r="6.5"/><circle cx="7.6" cy="-2.5" r="6.5"/><circle cx="4.7" cy="6.5" r="6.5"/><circle cx="-4.7" cy="6.5" r="6.5"/><circle cx="-7.6" cy="-2.5" r="6.5"/></g><circle r="2.8" fill="#f6d68a"/>`;
-  const LANTERN = `<line x1="0" y1="-13" x2="0" y2="-8" stroke="#d9a45c" stroke-width="1.2"/><ellipse cx="0" cy="-1" rx="6.5" ry="8" fill="#f0c074" stroke="#dc9f4f" stroke-width="1"/><path d="M-6.5 -1 H6.5 M0 -9 V7" stroke="#dc9f4f" stroke-width=".9"/><line x1="0" y1="7" x2="0" y2="13" stroke="#d9a45c" stroke-width="1.4"/>`;
+  /* 连线上的小挂饰：用 emoji 表情，位置压在贝塞尔曲线上，随画幅一起缩放 */
   function bezier(from, to, t) {
     const mx = (from.x + to.x) / 2, my = (from.y + to.y) / 2 - 10;
     const u = 1 - t;
@@ -107,8 +105,18 @@ window.createTreeFullscreen = function ({ growth, toast }) {
   function lineDecor(from, to, i) {
     const t = 0.52 + (i % 3) * 0.05;
     const p = bezier(from, to, t);
-    const inner = i % 2 === 0 ? PLUM : LANTERN;
-    return `<g class="world-decor" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" opacity=".8">${inner}</g>`;
+    const emoji = i % 2 === 0 ? '🌸' : '🏮';
+    return `<text class="world-decor" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="22">${emoji}</text>`;
+  }
+  /* 画幅里散落的春节 emoji 点缀 */
+  const FLOAT_EMOJI = [
+    { x:430, y:150, e:'🧧', s:26 }, { x:1060, y:190, e:'🎊', s:24 },
+    { x:320, y:640, e:'✨', s:18 }, { x:1180, y:700, e:'✨', s:18 },
+    { x:360, y:1180, e:'🏮', s:24 }, { x:1140, y:1320, e:'🧧', s:24 },
+    { x:620, y:260, e:'✨', s:16 }, { x:900, y:1500, e:'🎊', s:22 }
+  ];
+  function floatEmoji() {
+    return FLOAT_EMOJI.map(d => `<text x="${d.x}" y="${d.y}" text-anchor="middle" dominant-baseline="central" font-size="${d.s}" opacity=".55">${d.e}</text>`).join('');
   }
 
   function worldLines() {
@@ -125,6 +133,7 @@ window.createTreeFullscreen = function ({ growth, toast }) {
       const n = ALL.find(x => x.key === key);
       if (n) kidsPos(n).forEach(p => s += path(n, p, n.color, true, true));
     });
+    s += floatEmoji();
     return s;
   }
 
