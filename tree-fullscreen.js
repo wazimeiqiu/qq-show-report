@@ -95,7 +95,13 @@ window.createTreeFullscreen = function ({ growth, toast }) {
     put(far, 296, 24);              // 远列：更外、上下错开，像树枝分叉
     return out;
   }
-  /* 连线上的小挂饰：用 emoji 表情，位置压在贝塞尔曲线上，随画幅一起缩放 */
+  /* 连线挂饰：单色剪影小图标（梅花 / 爆竹 / 铜钱 / 狮子头），克制、不抢戏 */
+  const ICONS = [
+    `<g fill="#cfab7a"><circle cx="0" cy="-7" r="5.5"/><circle cx="6.7" cy="-2.2" r="5.5"/><circle cx="4.1" cy="5.7" r="5.5"/><circle cx="-4.1" cy="5.7" r="5.5"/><circle cx="-6.7" cy="-2.2" r="5.5"/></g><circle r="2.2" fill="#fdf3e2"/>`,
+    `<g fill="#cfab7a"><path d="M-1 -11h2v20h-2z"/><rect x="-5" y="-7" width="10" height="3.4" rx="1"/><rect x="-5" y="-1" width="10" height="3.4" rx="1"/><rect x="-5" y="5" width="10" height="3.4" rx="1"/></g><path d="M0 -11q4 -4 2 -7" stroke="#cfab7a" stroke-width="1.3" fill="none"/>`,
+    `<circle r="8.5" fill="none" stroke="#cfab7a" stroke-width="3"/><rect x="-2.8" y="-2.8" width="5.6" height="5.6" fill="#cfab7a"/>`,
+    `<g fill="#cfab7a"><circle cy="1" r="8.5"/><path d="M-8 -5Q-11 -11 -4 -9M8 -5Q11 -11 4 -9"/><circle cx="-3" cy="0" r="1.7" fill="#fdf3e2"/><circle cx="3" cy="0" r="1.7" fill="#fdf3e2"/><path d="M-4 6Q0 9 4 6"/></g>`
+  ];
   function bezier(from, to, t) {
     const mx = (from.x + to.x) / 2, my = (from.y + to.y) / 2 - 10;
     const u = 1 - t;
@@ -105,18 +111,7 @@ window.createTreeFullscreen = function ({ growth, toast }) {
   function lineDecor(from, to, i) {
     const t = 0.52 + (i % 3) * 0.05;
     const p = bezier(from, to, t);
-    const emoji = i % 2 === 0 ? '🌸' : '🏮';
-    return `<text class="world-decor" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="22">${emoji}</text>`;
-  }
-  /* 画幅里散落的春节 emoji 点缀 */
-  const FLOAT_EMOJI = [
-    { x:430, y:150, e:'🧧', s:26 }, { x:1060, y:190, e:'🎊', s:24 },
-    { x:320, y:640, e:'✨', s:18 }, { x:1180, y:700, e:'✨', s:18 },
-    { x:360, y:1180, e:'🏮', s:24 }, { x:1140, y:1320, e:'🧧', s:24 },
-    { x:620, y:260, e:'✨', s:16 }, { x:900, y:1500, e:'🎊', s:22 }
-  ];
-  function floatEmoji() {
-    return FLOAT_EMOJI.map(d => `<text x="${d.x}" y="${d.y}" text-anchor="middle" dominant-baseline="central" font-size="${d.s}" opacity=".55">${d.e}</text>`).join('');
+    return `<g class="world-decor" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" opacity=".65">${ICONS[i % ICONS.length]}</g>`;
   }
 
   function worldLines() {
@@ -133,7 +128,6 @@ window.createTreeFullscreen = function ({ growth, toast }) {
       const n = ALL.find(x => x.key === key);
       if (n) kidsPos(n).forEach(p => s += path(n, p, n.color, true, true));
     });
-    s += floatEmoji();
     return s;
   }
 

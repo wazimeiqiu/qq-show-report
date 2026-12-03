@@ -15,20 +15,12 @@
              linear-gradient(160deg,#fdf7f2 0%,#faf3ed 46%,#fdf8f2 100%)}
 .tree-fs-bg::before{content:'';position:absolute;inset:0;opacity:.30;
   background-image:linear-gradient(rgba(90,100,140,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(90,100,140,.08) 1px,transparent 1px);background-size:32px 32px}
-.tree-fs-bg::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.75;
+.tree-fs-bg::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
   background:
-    radial-gradient(circle at 78% 8%,rgba(232,178,96,.7) 0 2px,transparent 3px),
-    radial-gradient(circle at 86% 16%,rgba(232,178,96,.6) 0 1.5px,transparent 2.5px),
-    radial-gradient(circle at 68% 12%,rgba(232,178,96,.5) 0 1.5px,transparent 2.5px),
-    radial-gradient(circle at 92% 34%,rgba(232,178,96,.55) 0 2px,transparent 3px),
-    radial-gradient(circle at 74% 40%,rgba(232,178,96,.45) 0 1.4px,transparent 2.4px),
-    radial-gradient(circle at 58% 18%,rgba(232,178,96,.5) 0 1.6px,transparent 2.6px),
-    radial-gradient(circle at 30% 14%,rgba(232,178,96,.4) 0 1.4px,transparent 2.4px),
-    radial-gradient(circle at 14% 30%,rgba(232,178,96,.4) 0 1.6px,transparent 2.6px),
-    radial-gradient(circle at 24% 60%,rgba(232,178,96,.35) 0 1.4px,transparent 2.4px),
-    radial-gradient(circle at 84% 62%,rgba(232,178,96,.4) 0 1.6px,transparent 2.6px),
-    radial-gradient(circle at 66% 74%,rgba(232,178,96,.35) 0 1.4px,transparent 2.4px),
-    radial-gradient(circle at 40% 86%,rgba(232,178,96,.4) 0 1.6px,transparent 2.6px)}
+    radial-gradient(circle at 82% 12%,rgba(232,178,96,.6) 0 2px,transparent 3px),
+    radial-gradient(circle at 90% 30%,rgba(232,178,96,.5) 0 1.6px,transparent 2.6px),
+    radial-gradient(circle at 70% 18%,rgba(232,178,96,.45) 0 1.4px,transparent 2.4px),
+    radial-gradient(circle at 26% 60%,rgba(232,178,96,.35) 0 1.4px,transparent 2.4px)}
 .tree-fs-head{position:absolute;left:0;right:0;top:0;z-index:34;display:flex;align-items:center;gap:10px;padding:calc(var(--top,44px) + 10px) 18px 10px;color:#3b3a5c;pointer-events:none}
 .tree-fs-head>*{pointer-events:auto}
 .tree-fs-head[hidden],.tree-fs-detail[hidden]{display:none}
