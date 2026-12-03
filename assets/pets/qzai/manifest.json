@@ -1,0 +1,119 @@
+[
+  {
+    "id": "curious",
+    "label": "好奇发呆",
+    "source": "Q崽/呆住的虎崽_11-1.gif",
+    "size": [
+      300,
+      300
+    ],
+    "frames": 48,
+    "source_frames": 48,
+    "duration_ms": 1440,
+    "source_sha256": "94e3501b456c8f60236fea7448ab59e218b625d2f678ec564fd3d33f9ae023ec"
+  },
+  {
+    "id": "brave",
+    "label": "勇敢出击",
+    "source": "Q崽/勇敢出击_08.gif",
+    "size": [
+      300,
+      300
+    ],
+    "frames": 23,
+    "source_frames": 23,
+    "duration_ms": 690,
+    "source_sha256": "3ea0b5a5b3a81ff3abcfb370e76e63e01fda77df46c1e13f5a210b0b219b3b21"
+  },
+  {
+    "id": "snack",
+    "label": "开心吃吃",
+    "source": "Q崽/开心吃吃_15-1.gif",
+    "size": [
+      300,
+      300
+    ],
+    "frames": 55,
+    "source_frames": 55,
+    "duration_ms": 2750,
+    "source_sha256": "77d70464b2d3a892b66f8e4c7b4ae023f2cf46ff66ef2c74a08d9c143e0a38c0"
+  },
+  {
+    "id": "happy",
+    "label": "重启好心情",
+    "source": "Q崽/重启好心情_05.gif",
+    "size": [
+      300,
+      300
+    ],
+    "frames": 16,
+    "source_frames": 16,
+    "duration_ms": 480,
+    "source_sha256": "38bcc366f519d39a62fd73529e06ad8b588a85007bab36b318063482bf61aedf"
+  },
+  {
+    "id": "relax",
+    "label": "躺平休息",
+    "source": "Q崽/摆烂_06.gif",
+    "size": [
+      300,
+      300
+    ],
+    "frames": 34,
+    "source_frames": 36,
+    "duration_ms": 1800,
+    "source_sha256": "17a18e05171bee402f20f6bedc1c576d4b7a731a1af25e018e4721e899f190f0"
+  },
+  {
+    "id": "back",
+    "label": "帅气背影",
+    "source": "Q崽/帅气背影_07.gif",
+    "size": [
+      300,
+      300
+    ],
+    "frames": 23,
+    "source_frames": 23,
+    "duration_ms": 690,
+    "source_sha256": "716a9a5ef304ebd0c75f8843f5da6bc1e077d941cccaffa4b7e7f14b76730ad4"
+  },
+  {
+    "id": "groom",
+    "label": "后爪护理",
+    "source": "Q崽/后爪护理_10.gif",
+    "size": [
+      300,
+      300
+    ],
+    "frames": 4,
+    "source_frames": 4,
+    "duration_ms": 160,
+    "source_sha256": "f986b9015d20441c6081ab5a56dedd80ac17d77916018f8fbbc360ad30c673f3"
+  },
+  {
+    "id": "flip",
+    "label": "翻个跟头",
+    "source": "Q崽/6翻_12.gif",
+    "size": [
+      300,
+      300
+    ],
+    "frames": 5,
+    "source_frames": 5,
+    "duration_ms": 250,
+    "source_sha256": "3741650bcde6914b03722d9c6ac499b286db5245c36c6cb0cbd6f09c1e4675e8"
+  },
+  {
+    "id": "cool",
+    "label": "耍个帅",
+    "source": "Q崽/帅_16.gif",
+    "size": [
+      300,
+      300
+    ],
+    "frames": 8,
+    "source_frames": 8,
+    "duration_ms": 400,
+    "source_sha256": "6513d4ae96bb70b823cac5b31f57be674933d5d105b872d1944f604584dc22aa"
+  }
+]

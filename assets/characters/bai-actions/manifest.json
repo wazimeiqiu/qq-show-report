@@ -1,0 +1,66 @@
+{
+  "source": "../girl-cap.png",
+  "method": "original-asset cutout transforms, simple limb warping and gamepad overlay",
+  "actions": [
+    {
+      "name": "idle",
+      "frame_size": [
+        384,
+        384
+      ],
+      "frames": 24,
+      "fps": 12,
+      "animation": "idle.webp",
+      "still": "idle.png",
+      "strip": "idle-strip.png"
+    },
+    {
+      "name": "walk",
+      "frame_size": [
+        384,
+        384
+      ],
+      "frames": 12,
+      "fps": 12,
+      "animation": "walk.webp",
+      "still": "walk.png",
+      "strip": "walk-strip.png"
+    },
+    {
+      "name": "play",
+      "frame_size": [
+        384,
+        384
+      ],
+      "frames": 24,
+      "fps": 12,
+      "animation": "play.webp",
+      "still": "play.png",
+      "strip": "play-strip.png"
+    },
+    {
+      "name": "inspect",
+      "frame_size": [
+        384,
+        384
+      ],
+      "frames": 18,
+      "fps": 12,
+      "animation": "inspect.webp",
+      "still": "inspect.png",
+      "strip": "inspect-strip.png"
+    },
+    {
+      "name": "sleep",
+      "frame_size": [
+        384,
+        384
+      ],
+      "frames": 24,
+      "fps": 12,
+      "animation": "sleep.webp",
+      "still": "sleep.png",
+      "strip": "sleep-strip.png"
+    }
+  ]
+}

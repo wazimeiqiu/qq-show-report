@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>QQ秀 · 好友秀场玩法</title>
+<style>
+:root{
+  --blue:#2E86E0; --blue-l:#5AA9F0; --blue-bg:#E8F4FF;
+  --pink:#FF7BA9; --pink-bg:#FFEDF3;
+  --gold:#FFB020; --gold-bg:#FFF6E0;
+  --mint:#3FC9BC; --mint-bg:#E6F8F6;
+  --purple:#7B6EF6;
+  --ink:#1E3A5F; --ink2:#8496AD; --line:#EDF4FB;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#E9EDF3;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+.phone{width:375px;height:812px;background:#fff;position:relative;overflow:hidden;
+  border-radius:44px;box-shadow:0 32px 80px rgba(30,58,95,.3),0 0 0 9px #10131A}
+
+/* ===== 状态栏 ===== */
+.status{position:relative;z-index:9;height:46px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 28px;font-size:15px;font-weight:700;color:var(--ink)}
+.status .icons{display:flex;align-items:center;gap:6px;font-size:12px}
+.status .bat{font-size:11px;font-weight:700;background:var(--ink);color:#fff;
+  border-radius:4px;padding:1px 4px}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:4px 24px 0;text-align:center;overflow:hidden;
+  background:linear-gradient(180deg,#F4FAFF 0%,#E7F4FF 52%,#FFFFFF 100%)}
+.hero::before{content:"";position:absolute;top:-80px;right:-60px;width:210px;height:210px;
+  border-radius:50%;background:radial-gradient(circle,rgba(90,169,240,.3),transparent 68%)}
+.hero::after{content:"";position:absolute;top:26px;left:-70px;width:170px;height:170px;
+  border-radius:50%;background:radial-gradient(circle,rgba(123,110,246,.2),transparent 70%)}
+.badge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:5px;
+  background:#fff;border:1px solid #DCEBFA;border-radius:20px;padding:5px 13px;
+  font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:.06em;
+  box-shadow:0 3px 10px rgba(46,134,224,.1)}
+.badge i{font-style:normal;font-size:11px}
+h1{position:relative;z-index:2;margin-top:12px;font-size:27px;line-height:1.28;font-weight:800;
+  color:var(--ink);letter-spacing:-.01em}
+h1 .grad{background:linear-gradient(100deg,#2E86E0 10%,#7B6EF6 55%,#FF7BA9 95%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{position:relative;z-index:2;margin-top:8px;font-size:12.5px;color:var(--ink2);font-weight:500}
+
+/* 装饰 */
+.deco{position:absolute;z-index:1;animation:float 5s ease-in-out infinite}
+.d1{top:32px;right:26px;font-size:17px}
+.d2{top:74px;left:28px;font-size:13px;animation-delay:1.4s}
+.d3{top:16px;left:112px;font-size:11px;animation-delay:2.2s}
+.d4{top:104px;right:52px;font-size:12px;animation-delay:.8s}
+
+/* 人物群像 */
+.crew{position:relative;z-index:2;height:128px;margin-top:6px}
+.crew .p{position:absolute;bottom:0}
+.crew .p svg{display:block;filter:drop-shadow(0 8px 14px rgba(30,58,95,.14))}
+.p-main{left:50%;width:124px;margin-left:-62px;animation:floatM 4.2s ease-in-out infinite}
+.p-l{left:50px;width:64px;animation:float 4.2s ease-in-out .9s infinite}
+.p-r{right:50px;width:64px;animation:float 4.2s ease-in-out 1.7s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes floatM{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ===== 三步流程 ===== */
+.flow{display:flex;align-items:flex-start;justify-content:center;padding:16px 18px 2px}
+.step{width:86px;text-align:center}
+.step .dot{width:50px;height:50px;border-radius:50%;margin:0 auto;display:flex;
+  align-items:center;justify-content:center;position:relative;z-index:2}
+.step .dot svg{width:25px;height:25px}
+.step .lb{font-size:11.5px;font-weight:800;color:var(--ink);margin-top:7px}
+.step .lb2{font-size:9.5px;color:var(--ink2);margin-top:1px}
+.link{width:22px;height:50px;position:relative;flex:none}
+.link::after{content:"";position:absolute;top:25px;left:2px;width:18px;height:2px;border-radius:2px;
+  background:repeating-linear-gradient(90deg,#CFE2F5 0 4px,transparent 4px 8px)}
+
+/* ===== 玩法卡 ===== */
+.cards{padding:10px 16px 0}
+.card{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;
+  padding:11px;margin-bottom:9px;border:1px solid var(--line);
+  box-shadow:0 2px 5px rgba(30,58,95,.04),0 10px 24px rgba(30,58,95,.06)}
+.thumb{width:68px;height:68px;border-radius:17px;flex:none;display:flex;
+  align-items:center;justify-content:center;overflow:hidden}
+.thumb svg{width:66px;height:66px;display:block}
+.t-blue{background:linear-gradient(140deg,#EAF5FF,#D2E8FF)}
+.t-gold{background:linear-gradient(140deg,#FFF9EA,#FFEAC0)}
+.t-mint{background:linear-gradient(140deg,#EAFBF8,#CBEFE9)}
+.card .body{flex:1;min-width:0}
+.card .h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card .h .tt{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.card .h .tg{font-size:8.5px;font-weight:800;color:#fff;padding:2px 7px;border-radius:7px;
+  letter-spacing:.04em}
+.tg-red{background:linear-gradient(90deg,#FF9A62,#FF6B3D)}
+.tg-blue{background:linear-gradient(90deg,#5AA9F0,#2E86E0)}
+.card .d{font-size:10.8px;color:var(--ink2);line-height:1.55;margin-top:4px}
+.card .d b{color:var(--blue);font-weight:800}
+.card .d em{font-style:normal;color:#FF7A3D;font-weight:800}
+
+/* ===== CTA ===== */
+.cta{position:absolute;bottom:32px;left:18px;right:18px;height:52px;border-radius:26px;
+  background:linear-gradient(100deg,#5AA9F0,#2E86E0);color:#fff;font-size:16px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:6px;letter-spacing:.03em;
+  box-shadow:0 10px 24px rgba(46,134,224,.36)}
+.cta:active{transform:scale(.98)}
+.home{position:absolute;bottom:10px;left:50%;margin-left:-67px;width:134px;height:5px;
+  background:rgba(30,58,95,.22);border-radius:3px;z-index:6}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="status">
+    <span>11:47</span>
+    <div class="icons">
+      <span>●●●●</span><span>📶</span><span>🔋</span><span class="bat">69</span>
+    </div>
+  </div>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <span class="deco d1">✨</span>
+    <span class="deco d2">🎵</span>
+    <span class="deco d3">❤️</span>
+    <span class="deco d4">✨</span>
+
+    <div class="badge"><i>🎪</i>玩法介绍</div>
+    <h1>来QQ秀<br><span class="grad">抓个好友</span>一起玩</h1>
+    <p class="sub">人越多越热闹，一起蹦迪一起钓鱼</p>
+
+    <div class="crew">
+      <div class="p p-l">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 12 28 Q 12 6 30 6 Q 48 6 48 28 Z" fill="#F58FA0"/>
+          <circle cx="30" cy="28" r="17" fill="#FFE3D1"/>
+          <path d="M 14 20 Q 16 11 25 9 Q 30 8 35 9 Q 44 11 46 20 Q 38 15 30 15 Q 22 15 14 20 Z" fill="#F58FA0"/>
+          <circle cx="24" cy="28" r="2.2" fill="#2A2A2A"/>
+          <circle cx="36" cy="28" r="2.2" fill="#2A2A2A"/>
+          <circle cx="24.8" cy="27.2" r=".7" fill="#fff"/>
+          <circle cx="36.8" cy="27.2" r=".7" fill="#fff"/>
+          <circle cx="19.5" cy="33" r="2.4" fill="#FFB6C0"/>
+          <circle cx="40.5" cy="33" r="2.4" fill="#FFB6C0"/>
+          <path d="M 27 35 Q 30 38 33 35" stroke="#D9806B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M 16 44 Q 15 58 30 58 Q 45 58 44 44 Z" fill="#FFFFFF"/>
+          <path d="M 24 43.5 Q 30 48 36 43.5" stroke="#FFD6E2" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <circle cx="13" cy="48" r="3" fill="#FFE3D1"/>
+          <circle cx="47" cy="48" r="3" fill="#FFE3D1"/>
+          <ellipse cx="24" cy="58.5" rx="4" ry="2" fill="#4A5568"/>
+          <ellipse cx="36" cy="58.5" rx="4" ry="2" fill="#4A5568"/>
+        </svg>
+      </div>
+
+      <div class="p p-main">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 24 56 Q 24 12 60 12 Q 96 12 96 56 Z" fill="#8B5E3C"/>
+          <circle cx="60" cy="56" r="34" fill="#FFE3D1"/>
+          <path d="M 28 40 Q 32 22 50 18 Q 60 16 70 18 Q 88 22 92 40 Q 76 30 60 30 Q 44 30 28 40 Z" fill="#8B5E3C"/>
+          <circle cx="48" cy="56" r="4.4" fill="#2A2A2A"/>
+          <circle cx="72" cy="56" r="4.4" fill="#2A2A2A"/>
+          <circle cx="49.6" cy="54.4" r="1.5" fill="#fff"/>
+          <circle cx="73.6" cy="54.4" r="1.5" fill="#fff"/>
+          <circle cx="39" cy="67" r="5" fill="#FFB6C0"/>
+          <circle cx="81" cy="67" r="5" fill="#FFB6C0"/>
+          <path d="M 53 71 Q 60 78 67 71" stroke="#D9806B" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M 32 88 Q 30 116 60 116 Q 90 116 88 88 Z" fill="#5AA9F0"/>
+          <path d="M 50 86 Q 60 96 70 86" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8" stroke-linecap="round"/>
+          <path d="M 60 98 l 2 4 4.4 .6 -3.2 3.1 .8 4.4 -4 -2.1 -4 2.1 .8 -4.4 -3.2 -3.1 4.4 -.6 z" fill="#fff" opacity=".9"/>
+          <circle cx="26" cy="96" r="6" fill="#FFE3D1"/>
+          <circle cx="94" cy="96" r="6" fill="#FFE3D1"/>
+          <ellipse cx="48" cy="117" rx="8" ry="4" fill="#4A5568"/>
+          <ellipse cx="72" cy="117" rx="8" ry="4" fill="#4A5568"/>
+          <path d="M 60 2 C 56 -4 48 -4 48 4 C 48 10 60 18 60 18 C 60 18 72 10 72 4 C 72 -4 64 -4 60 2 Z" fill="#FF6B8A"/>
+        </svg>
+      </div>
+
+      <div class="p p-r">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 12 28 Q 12 6 30 6 Q 48 6 48 28 Z" fill="#3A2E39"/>
+          <circle cx="30" cy="28" r="17" fill="#FFE3D1"/>
+          <path d="M 14 20 Q 16 11 25 9 Q 30 8 35 9 Q 44 11 46 20 Q 38 15 30 15 Q 22 15 14 20 Z" fill="#3A2E39"/>
+          <circle cx="24" cy="28" r="2.2" fill="#2A2A2A"/>
+          <circle cx="36" cy="28" r="2.2" fill="#2A2A2A"/>
+          <circle cx="24.8" cy="27.2" r=".7" fill="#fff"/>
+          <circle cx="36.8" cy="27.2" r=".7" fill="#fff"/>
+          <circle cx="19.5" cy="33" r="2.4" fill="#FFB6C0"/>
+          <circle cx="40.5" cy="33" r="2.4" fill="#FFB6C0"/>
+          <path d="M 27 35 Q 30 38 33 35" stroke="#D9806B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M 16 44 Q 15 58 30 58 Q 45 58 44 44 Z" fill="#FFD988"/>
+          <path d="M 24 43.5 Q 30 48 36 43.5" stroke="#FFF0CE" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <circle cx="13" cy="48" r="3" fill="#FFE3D1"/>
+          <circle cx="47" cy="48" r="3" fill="#FFE3D1"/>
+          <ellipse cx="24" cy="58.5" rx="4" ry="2" fill="#4A5568"/>
+          <ellipse cx="36" cy="58.5" rx="4" ry="2" fill="#4A5568"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 三步流程 ===== -->
+  <div class="flow">
+    <div class="step">
+      <div class="dot" style="background:linear-gradient(140deg,#6FB6F5,#2E86E0);box-shadow:0 6px 16px rgba(46,134,224,.32)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 11a4 4 0 1 0-8 0"/><path d="M3 21v-1.6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4V21"/><path d="M19 4v5M16.5 6.5h5"/>
+        </svg>
+      </div>
+      <div class="lb">抓好友</div>
+      <div class="lb2">拉人进秀场</div>
+    </div>
+    <div class="link"></div>
+    <div class="step">
+      <div class="dot" style="background:linear-gradient(140deg,#FFD75E,#FFA800);box-shadow:0 6px 16px rgba(255,176,32,.32)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="6.5" rx="7.5" ry="3.2"/><path d="M4.5 6.5v11c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2v-11"/>
+          <path d="M4.5 12c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2"/>
+        </svg>
+      </div>
+      <div class="lb">赚秀米</div>
+      <div class="lb2">好友越多越多</div>
+    </div>
+    <div class="link"></div>
+    <div class="step">
+      <div class="dot" style="background:linear-gradient(140deg,#FFA8BC,#FF6B96);box-shadow:0 6px 16px rgba(255,123,169,.32)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.4 4.6 16 2.5a4 4 0 0 1-8 0L3.6 4.6 2 8.9l3.5 1.2V21h13V10.1L22 8.9z"/>
+        </svg>
+      </div>
+      <div class="lb">换装扮</div>
+      <div class="lb2">秀米兑好物</div>
+    </div>
+  </div>
+
+  <!-- ===== 玩法卡 ===== -->
+  <div class="cards">
+
+    <div class="card">
+      <div class="thumb t-blue">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <circle cx="24" cy="32" r="12" fill="#FFE3D1"/>
+            <path d="M 13 28 Q 13 15 24 15 Q 35 15 35 28 Q 28 21 24 21 Q 20 21 13 28 Z" fill="#F58FA0"/>
+            <circle cx="20" cy="32" r="1.3" fill="#2A2A2A"/>
+            <circle cx="28" cy="32" r="1.3" fill="#2A2A2A"/>
+            <path d="M 22 36 Q 24 37.6 26 36" stroke="#D9806B" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <circle cx="16.5" cy="35" r="1.6" fill="#FFB6C0"/>
+            <circle cx="31.5" cy="35" r="1.6" fill="#FFB6C0"/>
+          </g>
+          <g>
+            <circle cx="58" cy="26" r="11" fill="#FFE3D1"/>
+            <path d="M 48 22 Q 48 11 58 11 Q 68 11 68 22 Q 62 17 58 17 Q 54 17 48 22 Z" fill="#3A2E39"/>
+            <circle cx="54" cy="26" r="1.2" fill="#2A2A2A"/>
+            <circle cx="62" cy="26" r="1.2" fill="#2A2A2A"/>
+            <path d="M 56 30 Q 58 31.6 60 30" stroke="#D9806B" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <circle cx="51" cy="29" r="1.5" fill="#FFB6C0"/>
+            <circle cx="65" cy="29" r="1.5" fill="#FFB6C0"/>
+          </g>
+          <g>
+            <circle cx="44" cy="58" r="12" fill="#FFE3D1"/>
+            <path d="M 33 54 Q 33 41 44 41 Q 55 41 55 54 Q 48 47 44 47 Q 40 47 33 54 Z" fill="#C08A5E"/>
+            <circle cx="40" cy="58" r="1.3" fill="#2A2A2A"/>
+            <circle cx="48" cy="58" r="1.3" fill="#2A2A2A"/>
+            <path d="M 42 62 Q 44 63.6 46 62" stroke="#D9806B" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <circle cx="36.5" cy="61" r="1.6" fill="#FFB6C0"/>
+            <circle cx="51.5" cy="61" r="1.6" fill="#FFB6C0"/>
+          </g>
+          <path d="M 40 14 C 37 10 31 10 31 15 C 31 19 40 25 40 25 C 40 25 49 19 49 15 C 49 10 43 10 40 14 Z" fill="#FF6B8A"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="h"><span class="tt">抓好友进秀场</span><span class="tg tg-red">核心</span></div>
+        <div class="d">每抓 1 人 <b>+1 抓人次数</b>，人越多秀米产出越快</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb t-gold">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 20 56 Q 19 72 40 72 Q 61 72 60 56 Z" fill="#8B7CF6"/>
+          <circle cx="40" cy="40" r="19" fill="#FFE3D1"/>
+          <path d="M 24 34 Q 26 24 34 22 Q 40 21 44 23 Q 40 27 40 31 Q 40 27 35 30 Q 27 32 27 38 Z" fill="#8B5E3C"/>
+          <circle cx="34" cy="40" r="2.3" fill="#2A2A2A"/>
+          <circle cx="46" cy="40" r="2.3" fill="#2A2A2A"/>
+          <circle cx="34.8" cy="39.2" r=".75" fill="#fff"/>
+          <circle cx="46.8" cy="39.2" r=".75" fill="#fff"/>
+          <circle cx="29" cy="47" r="2.2" fill="#FFB6C0"/>
+          <circle cx="51" cy="47" r="2.2" fill="#FFB6C0"/>
+          <path d="M 37 46 Q 40 49 43 46" stroke="#D9806B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <circle cx="20" cy="51" r="2.8" fill="#FFE3D1"/>
+          <circle cx="60" cy="51" r="2.8" fill="#FFE3D1"/>
+          <ellipse cx="33" cy="73" rx="4" ry="1.8" fill="#4A5568"/>
+          <ellipse cx="47" cy="73" rx="4" ry="1.8" fill="#4A5568"/>
+          <path d="M 24 26 L 56 26 L 40 6 Z" fill="#A78BFA"/>
+          <ellipse cx="40" cy="26" rx="16" ry="3" fill="#8B7CF6"/>
+          <circle cx="40" cy="13" r="2.2" fill="#FFE38A"/>
+          <line x1="60" y1="48" x2="70" y2="58" stroke="#8B5E2B" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 70 58 L 66 55 M 70 58 L 67 61 M 70 58 L 75 57 M 70 58 L 73 63" stroke="#FFE38A" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="14" cy="18" r="1.4" fill="#FFD54F"/>
+          <circle cx="66" cy="20" r="1" fill="#FFD54F"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="h"><span class="tt">秀米换装扮</span><span class="tg tg-blue">收集</span></div>
+        <div class="d">秀米能换<em>超多好看的装扮</em>，约 4.3 天换 1 件</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb t-mint">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 21 56 Q 20 72 40 72 Q 60 72 59 56 Z" fill="#3FC9BC"/>
+          <circle cx="40" cy="40" r="18" fill="#FFE3D1"/>
+          <path d="M 24 34 Q 25 24 34 22 Q 40 21 44 23 Q 40 27 40 31 Q 40 27 35 30 Q 27 32 27 38 Z" fill="#3A2E39"/>
+          <circle cx="34" cy="40" r="2.2" fill="#2A2A2A"/>
+          <circle cx="46" cy="40" r="2.2" fill="#2A2A2A"/>
+          <circle cx="34.8" cy="39.2" r=".75" fill="#fff"/>
+          <circle cx="46.8" cy="39.2" r=".75" fill="#fff"/>
+          <circle cx="30" cy="46" r="2" fill="#FFB6C0"/>
+          <circle cx="50" cy="46" r="2" fill="#FFB6C0"/>
+          <path d="M 37 46 Q 40 48 43 46" stroke="#D9806B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <circle cx="21" cy="51" r="2.6" fill="#FFE3D1"/>
+          <circle cx="59" cy="51" r="2.6" fill="#FFE3D1"/>
+          <ellipse cx="33" cy="73" rx="3.8" ry="1.6" fill="#4A5568"/>
+          <ellipse cx="47" cy="73" rx="3.8" ry="1.6" fill="#4A5568"/>
+          <g fill="#FFD54F">
+            <path d="M 16 20 L 18 25 L 23 25.5 L 19 29 L 20 34 L 16 31 L 12 34 L 13 29 L 9 25.5 L 14 25 Z"/>
+            <path d="M 64 18 L 65.5 22 L 69 22.5 L 66.5 25 L 67 28.5 L 64 26.5 L 61 28.5 L 61.5 25 L 59 22.5 L 62.5 22 Z" transform="scale(.7) translate(28 8)"/>
+            <circle cx="62" cy="58" r="1.8"/>
+            <circle cx="14" cy="58" r="1.4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="h"><span class="tt">经验解锁技能</span><span class="tg tg-blue">成长</span></div>
+        <div class="d"><b>等级越高</b>，抓人次数越多，玩法越丰富</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cta">快去好友秀场玩玩 →</div>
+  <div class="home"></div>
+</div>
+</body>
+</html>

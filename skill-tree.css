@@ -1,0 +1,47 @@
+/* 表达能力树 · 长在「我的QQ秀」面板系统里 */
+.tree-wrap{position:relative;width:100%}
+.tree-stage{position:relative;width:100%;height:430px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(ellipse 70% 60% at 50% 78%,rgba(124,58,237,.16),transparent 70%),
+             radial-gradient(ellipse 45% 35% at 18% 20%,rgba(59,130,246,.08),transparent 70%),
+             radial-gradient(ellipse 45% 35% at 82% 20%,rgba(245,158,11,.08),transparent 70%),#11131f}
+.tree-stage::before{content:'';position:absolute;inset:0;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:30px 30px}
+.tree-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tree-line{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s,stroke-width .3s}
+.tree-line.root{stroke:rgba(196,181,253,.45);stroke-width:1.8;stroke-dasharray:3 4}
+.tree-line.on{stroke-width:2.8}
+.tree-branch-label{position:absolute;font-size:8px;font-weight:800;letter-spacing:1px;opacity:.7;pointer-events:none}
+.tree-branch-label b{display:block;font-size:10px;letter-spacing:.5px;margin-bottom:1px}
+.tree-node{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;transition:all .28s cubic-bezier(.22,1,.36,1);
+  background:radial-gradient(circle at 35% 30%,#2c3047,#151827);border:1.5px solid #3a3e58;color:#868ca8;
+  box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.tree-node:hover{transform:translate(-50%,-50%) scale(1.15);z-index:6}
+.tree-node svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tree-node .lock{position:absolute;right:-3px;bottom:-3px;font-size:8px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:#1c1f2f;border:1px solid #3a3e58}
+.tree-node.unlocked{background:radial-gradient(circle at 35% 30%,#fff,#e9e5f8);border-color:#fff;color:#5b21b6;box-shadow:0 0 0 3px rgba(167,139,250,.18),0 0 16px rgba(196,181,253,.5)}
+.tree-node.available{border-color:#fbbf24;color:#fbbf24;box-shadow:0 0 0 3px rgba(245,158,11,.16),0 0 16px rgba(245,158,11,.45);animation:tree-pulse 2s ease-in-out infinite}
+@keyframes tree-pulse{0%,100%{box-shadow:0 0 0 3px rgba(245,158,11,.1),0 0 10px rgba(245,158,11,.3)}50%{box-shadow:0 0 0 6px rgba(245,158,11,.06),0 0 20px rgba(245,158,11,.55)}}
+.tree-me{position:absolute;left:50%;bottom:6px;width:118px;height:150px;transform:translateX(-50%);z-index:4;pointer-events:none;animation:tree-me-float 4s ease-in-out infinite}
+.tree-me img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5)) drop-shadow(0 0 14px rgba(167,139,250,.25))}
+@keyframes tree-me-float{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-5px)}}
+.tree-me-tag{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:5;background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;font-size:9px;font-weight:800;padding:3px 10px;border-radius:10px;white-space:nowrap;box-shadow:0 4px 12px rgba(124,58,237,.45)}
+.tree-halo{position:absolute;left:50%;bottom:34px;width:220px;height:160px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(139,92,246,.18),transparent 70%);pointer-events:none;z-index:1}
+.tree-bubble{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;background:rgba(18,18,32,.9);border:1px solid rgba(167,139,250,.3);color:#e9e4ff;font-size:10px;padding:6px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.tree-bubble b{color:#fbbf24}
+.tree-legend{display:flex;gap:14px;justify-content:center;margin:10px 0 4px;font-size:10px;color:#93a0b5}
+.tree-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.tree-legend .on{background:#fff;box-shadow:0 0 7px #c4b5fd}
+.tree-legend .av{background:#fbbf24;box-shadow:0 0 7px rgba(245,158,11,.6)}
+.tree-legend .off{background:#3a3e58}
+.tree-detail{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:#f6f3ff;border:1px solid #e8e0ff;margin-top:10px}
+.tree-detail .td-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#fff;color:#7c3aed;flex-shrink:0}
+.tree-detail .td-ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tree-detail .td-main{flex:1;min-width:0}
+.tree-detail .td-main b{font-size:12px;color:#4c3a7a}
+.tree-detail .td-main small{display:block;font-size:10px;color:#9385bd;margin-top:2px;line-height:1.5}
+.tree-detail .td-state{font-size:10px;font-weight:800;color:#7c3aed;white-space:nowrap}
+.tree-detail .td-state.locked{color:#a8a8b8}
+.tree-foot{font-size:10px;color:#9aa4b6;line-height:1.7;text-align:center;margin:10px 2px 2px}
+.tree-foot b{color:#7c3aed}
+.tree-empty{padding:22px 10px;text-align:center;color:#9aa4b6;font-size:12px}

@@ -1,0 +1,106 @@
+/* 人物形象即能力树入口 */
+.stage .solo{cursor:pointer}
+
+/* 全屏表达树：背景单独过渡，人保持原位不动 */
+.tree-fullscreen{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;overflow:hidden;
+  opacity:0;pointer-events:none;transition:opacity .5s ease}
+.tree-fullscreen[hidden]{display:none}
+.tree-fullscreen.open{opacity:1;pointer-events:auto}
+.tree-fs-bg{transform:scaleY(.02);transform-origin:50% 74%;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.tree-fullscreen.open .tree-fs-bg{transform:scaleY(1)}
+.phone:has(.tree-fullscreen.open) .toast,.phone.tree-open .toast{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+.tree-fs-bg{position:absolute;inset:0;
+  background:radial-gradient(ellipse 75% 55% at 50% 70%,rgba(120,140,185,.13),transparent 72%),
+             radial-gradient(ellipse 40% 30% at 16% 20%,rgba(90,150,180,.06),transparent 70%),
+             radial-gradient(ellipse 40% 30% at 84% 20%,rgba(160,170,190,.05),transparent 70%),#f4f6fa}
+.tree-fs-bg::before{content:'';position:absolute;inset:0;opacity:.32;
+  background-image:linear-gradient(rgba(90,100,140,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(90,100,140,.08) 1px,transparent 1px);background-size:32px 32px}
+.tree-fs-head{position:absolute;left:0;right:0;top:0;z-index:34;display:flex;align-items:center;gap:10px;padding:calc(var(--top,44px) + 10px) 18px 10px;color:#3b3a5c;pointer-events:none}
+.tree-fs-head>*{pointer-events:auto}
+.tree-fs-head[hidden],.tree-fs-detail[hidden]{display:none}
+.tree-fs-back{width:32px;height:32px;border-radius:11px;border:1px solid rgba(90,80,140,.16);background:rgba(255,255,255,.78);color:#6b5b9a;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.tree-fs-back:active{transform:scale(.92)}
+.tree-fs-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:.3px}
+.tree-fs-head p{margin:2px 0 0;font-size:10px;color:#7c7899}
+.tree-fs-lv{margin-left:auto;font-size:10px;font-weight:800;color:#b45309;white-space:nowrap}
+
+.tree-fs-stage{position:relative;flex:1;min-height:0;z-index:2;overflow:hidden;touch-action:none}
+.tree-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;cursor:grab;transition:transform .55s cubic-bezier(.22,.8,.26,1)}
+.tree-world.gesturing{transition:none}
+.tree-world:active{cursor:grabbing}
+
+/* 维度标签：只有文字，不再是紫色圆圈 */
+.tree-world-label{position:absolute;font-size:9px;font-weight:600;letter-spacing:2px;opacity:.72;pointer-events:none;line-height:1.5}
+.tree-world-label b{display:block;font-size:14px;font-weight:750;letter-spacing:1px;color:inherit}
+.tree-world-label span{font-size:9px;font-weight:400;letter-spacing:0;opacity:.72}
+
+/* 能力节点：克制的白卡 */
+.tree-world-node{position:absolute;z-index:5;width:74px;min-height:70px;transform:translate(-50%,-50%);border-radius:16px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;
+  background:rgba(255,255,255,.96);border:1px solid #e4e8f1;color:#8b93a8;
+  box-shadow:0 3px 12px rgba(70,80,120,.07)}
+.tree-world-node .nd-no{position:absolute;top:-7px;left:-7px;font-size:8px;font-weight:700;background:#fff;color:#a6adbd;border:1px solid #e8ebf2;border-radius:8px;padding:1px 5px}
+.tree-world-node .nd-ic{font-size:21px;line-height:1;filter:grayscale(.25)}
+.tree-world-node .nd-label{font-size:11px;font-weight:650;white-space:nowrap;color:#5d6478}
+.tree-world-node .lk{position:absolute;right:-4px;bottom:-4px;font-size:9px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #e4e8f1;filter:grayscale(1);opacity:.8}
+.tree-world-node.unlocked{background:#fff;border-color:#dfe3ee;box-shadow:0 4px 14px rgba(70,80,120,.09)}
+.tree-world-node.unlocked .nd-ic{filter:none}
+.tree-world-node.available{border-color:#eadfc8;background:#fffdf8}
+.tree-world-node.sel{background:#fff;border-color:#c8cfdf;box-shadow:0 6px 20px rgba(70,80,120,.16);z-index:6}
+
+/* 子分支：与父节点同尺寸的卡片，逐个伸展出来 */
+.tree-world-kid{position:absolute;z-index:6;width:74px;min-height:70px;transform:translate(-50%,-50%);border-radius:16px;
+  display:flex;align-items:center;justify-content:center;padding:5px;cursor:pointer;
+  background:#fff;border:1px solid #e4e8f1;box-shadow:0 3px 12px rgba(70,80,120,.07);
+  animation:kid-grow .5s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d)}
+.tree-world-kid .kid-txt{font-size:11px;font-weight:650;color:#5d6478;text-align:center;line-height:1.35;white-space:normal}
+@keyframes kid-grow{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+/* 视图控件 */
+.tree-view-ctrls{position:absolute;right:12px;bottom:12px;z-index:9;display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.9);border:1px solid #e6e9f1;border-radius:11px;padding:4px;box-shadow:0 3px 12px rgba(70,80,120,.08)}
+.tree-view-ctrls button{border:0;background:#f2f4f9;color:#727a90;width:25px;height:25px;border-radius:7px;font-size:14px;font-weight:600;cursor:pointer}
+.tree-view-ctrls .tv-fit{width:auto;padding:0 8px;font-size:10px}
+.tree-view-ctrls .tv-scale{font-size:9px;color:#9aa1b3;min-width:30px;text-align:center;font-weight:650}
+
+/* 脑图连线：细、浅、中性，不抢戏 */
+.tree-world-lines{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:visible}
+.world-line{fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.world-line.kid-line{stroke-dasharray:var(--len);stroke-dashoffset:0;animation:line-grow .55s cubic-bezier(.22,1,.36,1) forwards;animation-delay:.06s}
+@keyframes line-grow{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+
+/* 维度锚点：只是一个小圆点 */
+.tree-hub{display:none}
+
+/* 画布中的「我」：与所有技能共享同一变换，缩放平移天然绑定 */
+.tree-world-me{position:absolute;z-index:5;transform:translate(-50%,-100%);width:287px;height:618px;display:flex;align-items:flex-end;justify-content:center}
+.tree-world-me img{height:100%;width:auto;max-width:none}
+
+
+/* 打开技能树：原人物 DOM 留在原位一动不动，只把半屏容器提到技能背景之上。
+   注意 .sheet 默认 z-index:5 会把内部层级封住，必须整体提层；
+   其它 UI 用 visibility:hidden 而不是 display:none，保留占位才能让人坐标不变。 */
+.phone.tree-open .sheet{z-index:32;background:transparent!important;box-shadow:none!important;border-radius:0!important;pointer-events:none!important}
+.phone.tree-open .sheet *{pointer-events:none!important}
+.phone.tree-open .sheet .home{visibility:hidden!important}
+.phone.tree-open .half .h-head,
+.phone.tree-open .half .side,
+.phone.tree-open .half .actions,
+.phone.tree-open .half .swipe-hint,
+.phone.tree-open .half .g-nudge,
+.phone.tree-open .half .grab{visibility:hidden!important;pointer-events:none!important}
+/* 人已在画布里，隐藏原半屏人避免双影 */
+.phone.tree-open .half .solo{visibility:hidden!important}
+.phone.tree-open .g-float,.phone.tree-open .g-r-story{visibility:hidden!important;opacity:0!important}
+
+.tree-fs-detail{display:none!important}
+.phone.tree-open .tree-fs-detail{opacity:1;transform:none;transition-delay:.5s}
+.tree-fs-empty{text-align:center;color:#6b6e8a;font-size:11px;line-height:1.7;padding:8px}
+.tree-fs-empty b{color:#7c3aed}
+.tree-fs-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #e5e0f5;box-shadow:0 4px 18px rgba(60,50,100,.08)}
+.tree-fs-card .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#f2edff;color:#7c3aed;flex-shrink:0}
+.tree-fs-card .ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tree-fs-card .tx{flex:1;min-width:0}
+.tree-fs-card .tx b{display:block;font-size:12px;color:#3b3a5c}
+.tree-fs-card .tx small{display:block;font-size:10px;color:#7c7899;margin-top:3px;line-height:1.5}
+.tree-fs-card .go{border:0;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;font-size:10px;font-weight:700;padding:8px 10px;cursor:pointer;white-space:nowrap}
+.tree-fs-card .go.locked{background:#eef0f5;color:#8a8fa6}

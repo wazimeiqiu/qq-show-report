@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<title>我的表达能力树 · 春节版</title>
+<style>
+  :root{
+    --gold:#F9D976; --gold-deep:#C8961E; --gold-light:#FFF2A8;
+    --red-deep:#5E0810; --red:#9E1118; --red-light:#C41E28;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1000px;height:1800px;overflow:hidden}
+  body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--red-deep)}
+
+  .poster{position:relative;width:1000px;height:1800px;overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 26%,rgba(255,120,80,.20),transparent 42%),
+      radial-gradient(circle at 12% 12%,rgba(255,200,90,.14),transparent 30%),
+      radial-gradient(circle at 88% 78%,rgba(255,180,80,.10),transparent 32%),
+      linear-gradient(165deg,#6E0A12 0%,#9E1118 42%,#7C0C14 100%)}
+  .clouds{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+  .frame{position:absolute;inset:22px;border:3px solid var(--gold);border-radius:22px;pointer-events:none;
+    box-shadow:inset 0 0 60px rgba(0,0,0,.25),0 0 40px rgba(249,217,118,.12)}
+  .frame::before{content:'';position:absolute;inset:9px;border:1px solid rgba(249,217,118,.45);border-radius:15px}
+
+  /* 顶部标题 */
+  .header{position:absolute;left:0;right:0;top:62px;height:190px;text-align:center;z-index:6}
+  .header h1{font-size:70px;font-weight:900;letter-spacing:8px;line-height:1.1;
+    background:linear-gradient(180deg,#FFF6C8 0%,#F9D976 52%,#D6A62E 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 rgba(90,10,10,.6)) drop-shadow(0 0 18px rgba(249,217,118,.5))}
+  .header p{margin-top:14px;font-size:25px;letter-spacing:6px;color:#FFE9A8;font-weight:600;
+    text-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .header .rule{width:420px;height:2px;margin:18px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+  /* 灯笼 */
+  .lantern{position:absolute;top:52px;width:78px;height:100px;z-index:7;
+    border-radius:50% 50% 46% 46%;border-top:11px solid var(--gold);border-bottom:11px solid var(--gold);
+    background:linear-gradient(90deg,#960000,#ff3737 45%,#a80000);
+    box-shadow:0 0 28px rgba(255,80,60,.55),inset -8px 0 14px rgba(0,0,0,.22);
+    display:grid;place-items:center}
+  .lantern.l{left:104px;transform:rotate(-7deg)}
+  .lantern.r{right:104px;transform:rotate(7deg)}
+  .lantern span{font-size:34px;font-weight:900;color:#FFF0A8;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+  .lantern::before{content:'';position:absolute;top:-30px;left:50%;transform:translateX(-50%);
+    width:3px;height:22px;background:var(--gold)}
+  .lantern::after{content:'';position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);
+    width:4px;height:30px;background:var(--gold);
+    box-shadow:-8px 10px 0 var(--gold),8px 10px 0 var(--gold)}
+
+  /* 分类标签 */
+  .cat{position:absolute;z-index:6;text-align:center;color:var(--gold);letter-spacing:5px}
+  .cat b{display:block;font-size:30px;font-weight:800;text-shadow:0 0 14px rgba(249,217,118,.45)}
+  .cat small{display:block;margin-top:6px;font-size:15px;letter-spacing:2px;color:#FFD9A0;opacity:.85}
+  .cat.left{left:260px;top:250px;transform:translateX(-50%)}
+  .cat.right{left:740px;top:288px;transform:translateX(-50%)}
+
+  /* 连线 */
+  .lines{position:absolute;left:0;top:0;width:1000px;height:1800px;z-index:2}
+
+  /* 人物 */
+  .me{position:absolute;left:500px;top:1078px;z-index:5;transform:translateX(-50%);
+    width:224px;height:480px}
+  .me img{width:100%;height:100%;object-fit:contain;display:block;
+    filter:drop-shadow(0 0 24px rgba(255,210,120,.55)) drop-shadow(0 14px 18px rgba(0,0,0,.4))}
+  .me .halo{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);
+    width:270px;height:56px;border-radius:50%;border:2px solid rgba(249,217,118,.55);
+    box-shadow:0 0 30px rgba(249,217,118,.35),inset 0 0 24px rgba(249,217,118,.2);z-index:-1}
+
+  /* 能力节点：像金色镶边的小红灯笼牌 */
+  .node{position:absolute;z-index:5;transform:translate(-50%,-50%);
+    width:172px;height:86px;border-radius:18px;
+    background:linear-gradient(150deg,#d5232c 0%,#9c1119 60%,#7d0d14 100%);
+    border:2px solid var(--gold);
+    box-shadow:0 0 22px rgba(249,217,118,.32),inset 0 0 16px rgba(0,0,0,.22);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    color:var(--gold-light)}
+  .node em{font-size:30px;font-style:normal;line-height:1}
+  .node b{font-size:23px;font-weight:800;letter-spacing:1px;text-shadow:0 2px 4px rgba(0,0,0,.35)}
+  .node::before{content:'';position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    width:46px;height:7px;border-radius:4px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+  /* 子分支：金色小牌 */
+  .kid{position:absolute;z-index:4;transform:translate(-50%,-50%);
+    padding:8px 16px;border-radius:22px;white-space:nowrap;
+    background:linear-gradient(180deg,rgba(126,12,20,.96),rgba(94,8,16,.96));
+    border:1px solid rgba(249,217,118,.8);
+    box-shadow:0 0 14px rgba(249,217,118,.22);
+    color:#FFE9A8;font-size:17px;font-weight:600;letter-spacing:1px}
+
+  /* 底部落款 */
+  .footer{position:absolute;left:0;right:0;bottom:56px;z-index:6;text-align:center;color:#FFE0A0}
+  .footer .ln{width:560px;height:1px;margin:0 auto 22px;
+    background:linear-gradient(90deg,transparent,rgba(249,217,118,.8),transparent)}
+  .footer b{display:block;font-size:30px;letter-spacing:8px;color:var(--gold);font-weight:800}
+  .footer small{display:block;margin-top:10px;font-size:16px;letter-spacing:3px;opacity:.82}
+  .plum{position:absolute;bottom:30px;width:150px;height:150px;z-index:6}
+  .plum.pl{left:40px;transform:rotate(-18deg)}
+  .plum.pr{right:40px;transform:rotate(22deg) scaleX(-1)}
+</style>
+</head>
+<body>
+<div class="poster">
+  <svg class="clouds" viewBox="0 0 1000 1800" preserveAspectRatio="none">
+    <defs>
+      <pattern id="cloud" width="150" height="96" patternUnits="userSpaceOnUse">
+        <path d="M0 48 Q 22 24 44 48 T 88 48 T 132 48 T 176 48" fill="none" stroke="rgba(255,222,150,.10)" stroke-width="2"/>
+        <path d="M20 72 Q 40 56 60 72 T 100 72" fill="none" stroke="rgba(255,222,150,.06)" stroke-width="2"/>
+      </pattern>
+      <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFF6C8"/><stop offset="45%" stop-color="#F9D976"/><stop offset="100%" stop-color="#C8961E"/>
+      </linearGradient>
+      <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="3.2" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <g id="fw">
+        <circle r="4" fill="#FFF2A8"/>
+        <g stroke="#F9D976" stroke-width="2" opacity=".62" stroke-linecap="round">
+          <path d="M0 -13V-68 M0 13V68 M-13 0H-68 M13 0H68"/>
+          <path d="M-9 -9L-48 -48 M9 -9L48 -48 M-9 9L-48 48 M9 9L48 48"/>
+        </g>
+        <g fill="#FFF2A8" opacity=".9">
+          <circle cx="0" cy="-80" r="2.5"/><circle cx="0" cy="80" r="2.5"/>
+          <circle cx="-80" cy="0" r="2.5"/><circle cx="80" cy="0" r="2.5"/>
+        </g>
+      </g>
+      <g id="plumFlower">
+        <circle cx="0" cy="-11" r="9" fill="#FFC2CE"/><circle cx="10.5" cy="-3.4" r="9" fill="#FFC2CE"/>
+        <circle cx="6.5" cy="8.9" r="9" fill="#FFC2CE"/><circle cx="-6.5" cy="8.9" r="9" fill="#FFC2CE"/>
+        <circle cx="-10.5" cy="-3.4" r="9" fill="#FFC2CE"/>
+        <circle cx="0" cy="0" r="4.6" fill="#FFE081"/>
+      </g>
+    </defs>
+    <rect width="1000" height="1800" fill="url(#cloud)"/>
+    <use href="#fw" transform="translate(132,300) scale(1.05)"/>
+    <use href="#fw" transform="translate(868,340) scale(.9) rotate(18)"/>
+    <use href="#fw" transform="translate(880,1120) scale(.65) rotate(-12)"/>
+    <use href="#fw" transform="translate(120,1300) scale(.55) rotate(20)"/>
+  </svg>
+
+  <div class="frame"></div>
+
+  <div class="lantern l"><span>福</span></div>
+  <div class="lantern r"><span>春</span></div>
+
+  <div class="header">
+    <h1>我的表达能力树</h1>
+    <p>春节限定 · 让形象更有年味</p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="cat left"><b>个人表达</b><small>让我更像我自己</small></div>
+  <div class="cat right"><b>社交表达</b><small>让我更好地参与社交</small></div>
+
+  <svg class="lines" viewBox="0 0 1000 1800">
+    <g stroke="url(#goldLine)" fill="none" filter="url(#glow)">
+      <path d="M500 726 Q 380 600 260 380" stroke-width="3"/>
+      <path d="M500 726 Q 380 700 260 580" stroke-width="3"/>
+      <path d="M500 726 Q 380 790 260 780" stroke-width="3"/>
+      <path d="M500 726 Q 380 880 260 980" stroke-width="3"/>
+      <path d="M500 726 Q 380 960 260 1180" stroke-width="3"/>
+      <path d="M500 726 Q 620 640 740 430" stroke-width="3"/>
+      <path d="M500 726 Q 620 720 740 680" stroke-width="3"/>
+      <path d="M500 726 Q 620 830 740 930" stroke-width="3"/>
+      <path d="M500 726 Q 620 960 740 1180" stroke-width="3"/>
+      <g stroke-width="1.6" opacity=".88">
+        <path d="M260 380 Q 185 380 110 299"/><path d="M260 380 Q 185 380 110 353"/><path d="M260 380 Q 185 380 110 407"/><path d="M260 380 Q 185 380 110 461"/>
+        <path d="M260 580 Q 185 580 110 499"/><path d="M260 580 Q 185 580 110 553"/><path d="M260 580 Q 185 580 110 607"/><path d="M260 580 Q 185 580 110 661"/>
+        <path d="M260 780 Q 185 780 110 726"/><path d="M260 780 Q 185 780 110 780"/><path d="M260 780 Q 185 780 110 834"/>
+        <path d="M260 980 Q 185 980 110 899"/><path d="M260 980 Q 185 980 110 953"/><path d="M260 980 Q 185 980 110 1007"/><path d="M260 980 Q 185 980 110 1061"/>
+        <path d="M260 1180 Q 185 1180 110 1099"/><path d="M260 1180 Q 185 1180 110 1153"/><path d="M260 1180 Q 185 1180 110 1207"/><path d="M260 1180 Q 185 1180 110 1261"/>
+        <path d="M740 430 Q 815 430 890 376"/><path d="M740 430 Q 815 430 890 430"/><path d="M740 430 Q 815 430 890 484"/>
+        <path d="M740 680 Q 815 680 890 599"/><path d="M740 680 Q 815 680 890 653"/><path d="M740 680 Q 815 680 890 707"/><path d="M740 680 Q 815 680 890 761"/>
+        <path d="M740 930 Q 815 930 890 876"/><path d="M740 930 Q 815 930 890 930"/><path d="M740 930 Q 815 930 890 984"/>
+        <path d="M740 1180 Q 815 1180 890 1099"/><path d="M740 1180 Q 815 1180 890 1153"/><path d="M740 1180 Q 815 1180 890 1207"/><path d="M740 1180 Q 815 1180 890 1261"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="me"><div class="halo"></div><img src="assets/characters/girl-puppy.png" alt="我"></div>
+
+  <div class="node" style="left:260px;top:380px"><em>👗</em><b>形象表达</b></div>
+  <div class="node" style="left:260px;top:580px"><em>💬</em><b>个性表达</b></div>
+  <div class="node" style="left:260px;top:780px"><em>😊</em><b>情绪表达</b></div>
+  <div class="node" style="left:260px;top:980px"><em>🎮</em><b>兴趣表达</b></div>
+  <div class="node" style="left:260px;top:1180px"><em>🏠</em><b>场景表达</b></div>
+  <div class="node" style="left:740px;top:430px"><em>💬</em><b>对话表达</b></div>
+  <div class="node" style="left:740px;top:680px"><em>🤝</em><b>动作互动</b></div>
+  <div class="node" style="left:740px;top:930px"><em>💕</em><b>关系表达</b></div>
+  <div class="node" style="left:740px;top:1180px"><em>👥</em><b>群体表达</b></div>
+
+  <div class="kid" style="left:110px;top:299px">穿搭</div>
+  <div class="kid" style="left:110px;top:353px">妆容</div>
+  <div class="kid" style="left:110px;top:407px">配饰</div>
+  <div class="kid" style="left:110px;top:461px">造型</div>
+  <div class="kid" style="left:110px;top:499px">口头禅</div>
+  <div class="kid" style="left:110px;top:553px">语气</div>
+  <div class="kid" style="left:110px;top:607px">签名</div>
+  <div class="kid" style="left:110px;top:661px">个性标签</div>
+  <div class="kid" style="left:110px;top:726px">表情</div>
+  <div class="kid" style="left:110px;top:780px">情绪状态</div>
+  <div class="kid" style="left:110px;top:834px">情绪动作</div>
+  <div class="kid" style="left:110px;top:899px">IP</div>
+  <div class="kid" style="left:110px;top:953px">兴趣主题</div>
+  <div class="kid" style="left:110px;top:1007px">收藏</div>
+  <div class="kid" style="left:110px;top:1061px">爱好标签</div>
+  <div class="kid" style="left:110px;top:1099px">房间</div>
+  <div class="kid" style="left:110px;top:1153px">背景</div>
+  <div class="kid" style="left:110px;top:1207px">摆件</div>
+  <div class="kid" style="left:110px;top:1261px">主题空间</div>
+
+  <div class="kid" style="left:890px;top:376px">聊天话术</div>
+  <div class="kid" style="left:890px;top:430px">动态回复</div>
+  <div class="kid" style="left:890px;top:484px">关键词触发</div>
+  <div class="kid" style="left:890px;top:599px">打招呼</div>
+  <div class="kid" style="left:890px;top:653px">点赞</div>
+  <div class="kid" style="left:890px;top:707px">双人动作</div>
+  <div class="kid" style="left:890px;top:761px">合影</div>
+  <div class="kid" style="left:890px;top:876px">好友标识</div>
+  <div class="kid" style="left:890px;top:930px">亲密动作</div>
+  <div class="kid" style="left:890px;top:984px">关系纪念</div>
+  <div class="kid" style="left:890px;top:1099px">群装扮</div>
+  <div class="kid" style="left:890px;top:1153px">多人合框</div>
+  <div class="kid" style="left:890px;top:1207px">群体动作</div>
+  <div class="kid" style="left:890px;top:1261px">群身份</div>
+
+  <svg class="plum pl" viewBox="0 0 150 150">
+    <path d="M8 148 Q 30 100 70 76 Q 100 58 142 30" fill="none" stroke="#8A1018" stroke-width="7" stroke-linecap="round"/>
+    <use href="#plumFlower" transform="translate(70,76) scale(1.15)"/>
+    <use href="#plumFlower" transform="translate(100,58) scale(.9)"/>
+    <use href="#plumFlower" transform="translate(38,108) scale(.8)"/>
+    <use href="#plumFlower" transform="translate(126,38) scale(1)"/>
+  </svg>
+  <svg class="plum pr" viewBox="0 0 150 150">
+    <path d="M8 148 Q 30 100 70 76 Q 100 58 142 30" fill="none" stroke="#8A1018" stroke-width="7" stroke-linecap="round"/>
+    <use href="#plumFlower" transform="translate(70,76) scale(1.15)"/>
+    <use href="#plumFlower" transform="translate(100,58) scale(.9)"/>
+    <use href="#plumFlower" transform="translate(38,108) scale(.8)"/>
+    <use href="#plumFlower" transform="translate(126,38) scale(1)"/>
+  </svg>
+
+  <div class="footer">
+    <div class="ln"></div>
+    <b>丙 午 马 年 · 新 春 大 吉</b>
+    <small>让形象成为社交的放大器</small>
+  </div>
+</div>
+</body>
+</html>

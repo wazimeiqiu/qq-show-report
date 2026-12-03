@@ -1,342 +1,1048 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=375, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>QQ秀 · 好友秀场玩法</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f4f8">
+<title>QQ秀 · 从形象进入家 Demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%233370ff'/%3E%3Cpath d='M12 24 24 13l12 11v12H12Z' fill='white'/%3E%3C/svg%3E">
 <style>
-:root{
-  --blue:#2E86E0; --blue-l:#5AA9F0; --blue-bg:#E8F4FF;
-  --pink:#FF7BA9; --pink-bg:#FFEDF3;
-  --gold:#FFB020; --gold-bg:#FFF6E0;
-  --mint:#3FC9BC; --mint-bg:#E6F8F6;
-  --purple:#7B6EF6;
-  --ink:#1E3A5F; --ink2:#8496AD; --line:#EDF4FB;
+:root{--blue:#3370ff;--ink:#263348;--muted:#748194;--glass:rgba(255,255,255,.84);--glass-border:rgba(255,255,255,.94);--ui-shadow:0 5px 20px rgba(46,55,80,.07),inset 0 1px 0 rgba(255,255,255,.9);--ease:cubic-bezier(.22,.8,.26,1);--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--ink);background:#edf0f5;display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:inherit;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+button:active{transform:scale(.96)}
+button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+button svg{stroke-linecap:round;stroke-linejoin:round}
+img{display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+svg{display:block}
+
+/* ---------- 手机尺寸页面 ---------- */
+.phone{--p:0;--pp:0;--dim:.42;--half:200px;--H:844px;--s:1;--top:46px;--bottom:26px;position:relative;width:390px;height:min(844px,100dvh);overflow:hidden;background:#f3f4f8;isolation:isolate;user-select:none;box-shadow:0 20px 60px rgba(20,30,60,.18)}
+@media(max-width:500px){
+  body{display:block;background:#f3f4f8}
+  .phone{width:100vw;height:100dvh;box-shadow:none;--top:max(env(safe-area-inset-top),12px);--bottom:calc(env(safe-area-inset-bottom) + 12px)}
+  .statusbar,.home-indicator{display:none !important}
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-  background:#E9EDF3;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
-.phone{width:375px;height:812px;background:#fff;position:relative;overflow:hidden;
-  border-radius:44px;box-shadow:0 32px 80px rgba(30,58,95,.3),0 0 0 9px #10131A}
+.statusbar{position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 38px;font-size:15px;font-weight:600;z-index:20;pointer-events:none;transition:color .4s}
+.phone.night.is-full .statusbar{color:#fff}
+.statusbar .sig{display:flex;gap:6px;align-items:center}
+.home-indicator{position:absolute;left:50%;bottom:8px;width:134px;height:5px;border-radius:3px;background:#1b1f2a;transform:translateX(-50%);z-index:20;pointer-events:none}
 
-/* ===== 状态栏 ===== */
-.status{position:relative;z-index:9;height:46px;display:flex;align-items:center;
-  justify-content:space-between;padding:0 28px;font-size:15px;font-weight:700;color:var(--ink)}
-.status .icons{display:flex;align-items:center;gap:6px;font-size:12px}
-.status .bat{font-size:11px;font-weight:700;background:var(--ink);color:#fff;
-  border-radius:4px;padding:1px 4px}
+/* ---------- 资料卡底页 ---------- */
+.profile{position:absolute;inset:0;background:radial-gradient(ellipse at 90% 0,#e3ebff,transparent 55%),radial-gradient(ellipse at 0 35%,#f5edf5,transparent 55%),#f3f5fa;padding:calc(var(--top) + 10px) 18px 0}
+.p-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.p-top .l,.p-top .r{display:flex;gap:8px}
+.chip{height:34px;padding:0 12px;border:1px solid rgba(255,255,255,.8);border-radius:17px;background:rgba(255,255,255,.72);display:flex;align-items:center;gap:6px;font-size:12px;color:#526079;box-shadow:0 2px 8px #35496805}
+.chip.round{width:34px;padding:0;justify-content:center}
+.p-card{position:relative;background:linear-gradient(135deg,#fff,rgba(255,255,255,.76));border:1px solid #fff;border-radius:26px;padding:22px 18px;height:242px;overflow:hidden;box-shadow:0 8px 30px #35496808}
+.p-name{display:flex;align-items:center;gap:9px;position:relative;z-index:1}
+.p-ava{width:42px;height:42px;flex-shrink:0;border-radius:15px;background:url(assets/characters/girl-puppy.png) 67% 5%/190% auto no-repeat,#fde3e0;border:2px solid #fff;box-shadow:0 2px 8px #3549680d}
+.p-name strong{font-size:20px;letter-spacing:-.5px}
+.p-name em{font-style:normal;font-size:9px;padding:4px 6px;border:1px solid #e7edf7;border-radius:9px;background:#f7f9fc;color:#8190a6}
+.p-sign{position:relative;z-index:1;font-size:12px;line-height:1.7;color:#7a8799;margin-top:14px;max-width:205px}
+.p-tags{display:flex;gap:5px;margin-top:16px}
+.p-tags span{font-size:10px;background:#edf2ff;color:#7387b1;border-radius:8px;padding:4px 7px}
+.p-show{position:absolute;right:-12px;top:12px;width:150px;height:230px;display:flex;justify-content:center}
+.p-show:before{content:"";position:absolute;width:126px;height:126px;background:radial-gradient(circle,#e5ecff,transparent 72%);top:55px}
+.p-show img{position:relative;height:100%;width:auto}
+.p-show-btn{position:absolute;right:0;top:0;width:150px;height:242px;border-radius:26px;z-index:2}
+.p-hint{position:absolute;right:15px;bottom:13px;font-size:10px;color:#5b81ce;background:rgba(239,245,255,.95);border:1px solid #dce7fc;border-radius:12px;padding:5px 9px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:3}
+.phone[data-state="closed"] .p-hint{opacity:1;animation:nudge 2s ease-in-out infinite}
+.p-list{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.p-row{height:66px;border-radius:20px;background:rgba(255,255,255,.84);display:flex;align-items:center;gap:13px;padding:0 17px;border:1px solid #fff}
+.p-row .row-icon{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#edf2ff;color:#6684bb}
+.p-row .row-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+.p-row strong{font-size:13px;font-weight:550;flex:1}
+.p-row small{font-size:11px;color:#96a1b1}
+.p-row .chevron{font-size:19px;color:#bac3d0}
+.dim{position:absolute;inset:0;background:#0d1322;opacity:var(--dim);z-index:4;pointer-events:none}
+.phone[data-state="half"] .dim{pointer-events:auto}
 
-/* ===== Hero ===== */
-.hero{position:relative;padding:4px 24px 0;text-align:center;overflow:hidden;
-  background:linear-gradient(180deg,#F4FAFF 0%,#E7F4FF 52%,#FFFFFF 100%)}
-.hero::before{content:"";position:absolute;top:-80px;right:-60px;width:210px;height:210px;
-  border-radius:50%;background:radial-gradient(circle,rgba(90,169,240,.3),transparent 68%)}
-.hero::after{content:"";position:absolute;top:26px;left:-70px;width:170px;height:170px;
-  border-radius:50%;background:radial-gradient(circle,rgba(123,110,246,.2),transparent 70%)}
-.badge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:5px;
-  background:#fff;border:1px solid #DCEBFA;border-radius:20px;padding:5px 13px;
-  font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:.06em;
-  box-shadow:0 3px 10px rgba(46,134,224,.1)}
-.badge i{font-style:normal;font-size:11px}
-h1{position:relative;z-index:2;margin-top:12px;font-size:27px;line-height:1.28;font-weight:800;
-  color:var(--ink);letter-spacing:-.01em}
-h1 .grad{background:linear-gradient(100deg,#2E86E0 10%,#7B6EF6 55%,#FF7BA9 95%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.sub{position:relative;z-index:2;margin-top:8px;font-size:12.5px;color:var(--ink2);font-weight:500}
+/* ---------- 半屏 → 全屏 容器 ---------- */
+.sheet{position:absolute;left:0;right:0;bottom:0;top:calc(var(--half) * (1 - var(--p)));border-radius:calc(26px * (1 - var(--pp))) calc(26px * (1 - var(--pp))) 0 0;overflow:hidden;background:#F1E5D7;box-shadow:0 -10px 30px rgba(20,30,60,.12);z-index:5;touch-action:none;will-change:top}
 
-/* 装饰 */
-.deco{position:absolute;z-index:1;animation:float 5s ease-in-out infinite}
-.d1{top:32px;right:26px;font-size:17px}
-.d2{top:74px;left:28px;font-size:13px;animation-delay:1.4s}
-.d3{top:16px;left:112px;font-size:11px;animation-delay:2.2s}
-.d4{top:104px;right:52px;font-size:12px;animation-delay:.8s}
+/* 房间：半屏与全屏共用同一个背景 */
+.home{position:absolute;left:0;right:0;bottom:0;height:var(--H);z-index:1;pointer-events:none}
+.phone.is-home .home{pointer-events:auto}
+.home:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%,rgba(255,255,255,.1));opacity:calc(1 - var(--pp));pointer-events:none}
+.scene{position:absolute;left:50%;bottom:0;width:390px;height:844px;transform-origin:50% 100%;transform:translateX(calc(-50% + var(--room-x,0px))) scale(var(--s));will-change:transform}
+.room-snapshot{pointer-events:none !important;z-index:2}
+.room-snapshot *{pointer-events:none !important}
+.room-snapshot .pop{opacity:1 !important;transform:none !important;transition:none !important}
+.scene{clip-path:inset(0 var(--room-crop,0px))}
+.scene.sliding-in .room-background,.room-snapshot .room-background{transition:none}
+.scene.sliding-in .pop{opacity:1;transform:none;transition:none}
+.scene[data-mine="false"] .dust{display:none}
+.room-background{position:absolute;inset:0;width:390px;height:844px;object-fit:cover;opacity:0;transition:opacity .65s var(--ease)}
+.room-background.visible{opacity:1}
+.room-props{position:absolute;inset:0;pointer-events:none}
+.room-prop{position:absolute;height:auto;filter:drop-shadow(0 3px 2px rgba(40,25,10,.08))}
+.phone.night .h-head h2{color:#fff}
+.pop{opacity:0;transform:translateY(16px) scale(.96);transition:opacity .2s,transform .2s;transform-box:fill-box;transform-origin:50% 100%}
+.phone.is-home .pop{opacity:1;transform:none;transition:opacity .5s var(--ease) var(--d,0ms),transform .65s cubic-bezier(.2,.9,.3,1.25) var(--d,0ms)}
+.phone.is-home.swap .pop:not(.chrome){opacity:0;transform:translateY(10px) scale(.97);transition:opacity .18s,transform .18s}
 
-/* 人物群像 */
-.crew{position:relative;z-index:2;height:128px;margin-top:6px}
-.crew .p{position:absolute;bottom:0}
-.crew .p svg{display:block;filter:drop-shadow(0 8px 14px rgba(30,58,95,.14))}
-.p-main{left:50%;width:124px;margin-left:-62px;animation:floatM 4.2s ease-in-out infinite}
-.p-l{left:50px;width:64px;animation:float 4.2s ease-in-out .9s infinite}
-.p-r{right:50px;width:64px;animation:float 4.2s ease-in-out 1.7s infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes floatM{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.char{position:absolute;display:flex;justify-content:center;pointer-events:none}
+.char[hidden],.anchor[hidden]{display:none}
+.char img{height:100%;width:auto;flex-shrink:0}
+.char .shadow{position:absolute;left:50%;bottom:-6px;width:120px;height:16px;border-radius:50%;background:rgba(60,40,20,.16);transform:translateX(-50%)}
+.char .shadow{width:80px}
+.char{width:120px;height:190px;z-index:3}
+.char.tap{cursor:pointer}
+.phone.is-home .char.tap{pointer-events:auto}
+.char img{transform-origin:50% 100%}
+.zzz{position:absolute;left:4px;top:24px;font-size:14px;font-weight:700;color:#7d8fc4}
+.zzz span{position:absolute;animation:zz 2.4s ease-in infinite;opacity:0}
+.zzz span:nth-child(2){animation-delay:.8s;left:10px;font-size:12px}
+.zzz span:nth-child(3){animation-delay:1.6s;left:20px;font-size:10px}
+.name{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:10px;line-height:1.4;white-space:nowrap;background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.9);border-radius:10px;padding:3px 9px;color:#62718a;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 8px #26334808}
+.anchor{position:absolute;transform:translate(-50%,-100%);z-index:2;pointer-events:none}
+.anchor.below{transform:translate(-50%,0);z-index:4}
+.bubble{position:relative;white-space:nowrap;font-size:11px;background:rgba(255,255,255,.95);border:1px solid #fff;border-radius:15px;padding:8px 12px;box-shadow:0 6px 18px rgba(40,40,80,.07);line-height:1.5;margin-bottom:7px;color:#45546b;font-weight:550}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.bubble small{display:block;font-size:9px;font-weight:400;color:#8993a4;margin-top:2px}
+.menu{display:flex;gap:6px;padding:5px;border-radius:17px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--ui-shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;transform:translateY(6px) scale(.95);pointer-events:none;transition:all .25s var(--ease)}
+.menu.open{opacity:1;transform:none;pointer-events:auto}
+.menu button{height:34px;padding:0 12px;border-radius:12px;background:linear-gradient(140deg,#5188ff,#3370ff);color:#fff;font-size:11px;font-weight:600;white-space:nowrap;box-shadow:0 3px 8px #3370ff24}
+.menu button.ghost{background:rgba(255,255,255,.6);color:#5c6a82;box-shadow:none}
 
-/* ===== 三步流程 ===== */
-.flow{display:flex;align-items:flex-start;justify-content:center;padding:16px 18px 2px}
-.step{width:86px;text-align:center}
-.step .dot{width:50px;height:50px;border-radius:50%;margin:0 auto;display:flex;
-  align-items:center;justify-content:center;position:relative;z-index:2}
-.step .dot svg{width:25px;height:25px}
-.step .lb{font-size:11.5px;font-weight:800;color:var(--ink);margin-top:7px}
-.step .lb2{font-size:9.5px;color:var(--ink2);margin-top:1px}
-.link{width:22px;height:50px;position:relative;flex:none}
-.link::after{content:"";position:absolute;top:25px;left:2px;width:18px;height:2px;border-radius:2px;
-  background:repeating-linear-gradient(90deg,#CFE2F5 0 4px,transparent 4px 8px)}
+.dust{position:absolute;width:44px;height:30px;pointer-events:auto;cursor:pointer;transition:opacity .4s,transform .4s}
+.dust.clean,.phone:not(.mine) .dust{opacity:0 !important;transform:scale(.4) !important;pointer-events:none}
+.d1{left:318px;top:676px}.d2{left:20px;top:690px}.d3{left:300px;top:612px}
 
-/* ===== 玩法卡 ===== */
-.cards{padding:10px 16px 0}
-.card{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;
-  padding:11px;margin-bottom:9px;border:1px solid var(--line);
-  box-shadow:0 2px 5px rgba(30,58,95,.04),0 10px 24px rgba(30,58,95,.06)}
-.thumb{width:68px;height:68px;border-radius:17px;flex:none;display:flex;
-  align-items:center;justify-content:center;overflow:hidden}
-.thumb svg{width:66px;height:66px;display:block}
-.t-blue{background:linear-gradient(140deg,#EAF5FF,#D2E8FF)}
-.t-gold{background:linear-gradient(140deg,#FFF9EA,#FFEAC0)}
-.t-mint{background:linear-gradient(140deg,#EAFBF8,#CBEFE9)}
-.card .body{flex:1;min-width:0}
-.card .h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.card .h .tt{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
-.card .h .tg{font-size:8.5px;font-weight:800;color:#fff;padding:2px 7px;border-radius:7px;
-  letter-spacing:.04em}
-.tg-red{background:linear-gradient(90deg,#FF9A62,#FF6B3D)}
-.tg-blue{background:linear-gradient(90deg,#5AA9F0,#2E86E0)}
-.card .d{font-size:10.8px;color:var(--ink2);line-height:1.55;margin-top:4px}
-.card .d b{color:var(--blue);font-weight:800}
-.card .d em{font-style:normal;color:#FF7A3D;font-weight:800}
+/* 全屏顶部 */
+.h-top{position:absolute;top:calc(var(--top) + 10px);left:16px;right:16px;display:flex;align-items:center;gap:9px;z-index:3}
+.h-back{width:40px;height:40px;flex-shrink:0;border:1px solid var(--glass-border);border-radius:15px;background:var(--glass);display:grid;place-items:center;box-shadow:var(--ui-shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#64728b}
+.h-top .spacer{flex:1}
+.h-top{pointer-events:none}
+.h-top button{pointer-events:auto}
+.h-act{height:40px;padding:0 13px;border:1px solid var(--glass-border);border-radius:15px;background:var(--glass);box-shadow:var(--ui-shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:12px;font-weight:600;color:#5674a9;display:flex;align-items:center;gap:6px;flex-shrink:0}
+.phone.night{--glass:rgba(250,251,255,.9);--ui-shadow:0 5px 20px rgba(7,13,38,.14),inset 0 1px 0 #fff}
 
-/* ===== CTA ===== */
-.cta{position:absolute;bottom:32px;left:18px;right:18px;height:52px;border-radius:26px;
-  background:linear-gradient(100deg,#5AA9F0,#2E86E0);color:#fff;font-size:16px;font-weight:800;
-  display:flex;align-items:center;justify-content:center;gap:6px;letter-spacing:.03em;
-  box-shadow:0 10px 24px rgba(46,134,224,.36)}
-.cta:active{transform:scale(.98)}
-.home{position:absolute;bottom:10px;left:50%;margin-left:-67px;width:134px;height:5px;
-  background:rgba(30,58,95,.22);border-radius:3px;z-index:6}
+/* 全屏底部：好友家缩略图 */
+.h-bottom{position:absolute;left:0;right:0;bottom:var(--bottom);z-index:3;pointer-events:none}
+.room-actions{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:9px;padding:0 18px 12px;pointer-events:auto}
+.room-actions button{height:44px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.94);border-radius:14px;background:rgba(255,255,255,.9);color:#536b90;font-size:12px;font-weight:600;box-shadow:0 3px 12px #26334810;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.room-actions button.primary{background:linear-gradient(130deg,#508bff,#3370ff);color:#fff;border-color:#7ba6ff;box-shadow:0 4px 13px #3370ff30}
+.room-actions svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:4px 18px 4px;scrollbar-width:none;touch-action:pan-x;scroll-snap-type:x proximity;scroll-padding-inline:18px;pointer-events:auto}
+.strip::-webkit-scrollbar{display:none}
+.thumb{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;gap:7px;scroll-snap-align:start}
+.thumb .mini{position:relative;width:58px;height:58px;border:2px solid rgba(255,255,255,.9);border-radius:8px;overflow:hidden;box-shadow:0 2px 7px #35496814;transition:box-shadow .25s,transform .2s,border-color .25s}
+.thumb .mini img.room-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .tag{position:absolute;right:2px;bottom:2px;font-size:8px;line-height:1;padding:4px 5px;border-radius:7px;background:rgba(255,255,255,.96);color:#61718a;font-weight:600}
+.thumb .tag.on{background:#eef8f1;color:#4d8f67}
+.thumb .tag.away{background:#fff5e5;color:#aa884d}
+.thumb b{font-size:11px;font-weight:600;color:#495d79;white-space:nowrap;line-height:1.3;text-shadow:0 1px 3px #fff,0 0 7px #fff9}
+.phone.night .thumb b{color:#e7edff;text-shadow:0 1px 4px #131a40}
+.phone.night .thumb[aria-current="true"] b{color:#a9c8ff}
+.thumb:active .mini{transform:scale(.94)}
+.thumb[aria-current="true"] .mini{border-color:#fff;box-shadow:0 0 0 2px #6895ff,0 4px 12px #3370ff25;transform:translateY(-1px)}
+.thumb[aria-current="true"] b{color:var(--blue);font-weight:650}
+.thumb.add .mini{background:rgba(244,247,253,.84);border:1px dashed #cbd6e7;display:grid;place-items:center;color:#91a1ba;box-shadow:none}
+
+/* ---------- 半屏：看形象（背景透出房间） ---------- */
+.half{position:absolute;left:0;right:0;top:0;height:calc(var(--H) - var(--half));display:flex;flex-direction:column;padding:0 16px calc(var(--bottom) + 4px);opacity:calc(1 - var(--pp) * 1.7);transform:translateY(calc(var(--pp) * -14px));z-index:2}
+.phone.is-full .half{pointer-events:none;visibility:hidden}
+.phone.dragging .half{visibility:visible}
+.grab{width:30px;height:4px;border-radius:3px;background:rgba(93,104,125,.25);margin:10px auto 8px;flex-shrink:0}
+.h-head{position:relative;display:flex;align-items:center;justify-content:space-between;height:44px;flex-shrink:0}
+.coin-pill{display:flex;align-items:center;gap:4px;height:32px;padding:0 7px 0 5px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--ui-shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:13px;font-size:11px;font-weight:650;color:#5c6b80}
+.coin-pill > svg{width:17px;height:17px}
+.coin-pill .sep{width:1px;height:11px;background:#e4e9f0;margin:0 1px}
+.coin-pill span{font-size:10px;font-weight:450;display:flex;align-items:center;gap:2px}
+.coin-pill span svg{width:12px;height:12px}
+.h-head h2{margin:0;font-size:16px;letter-spacing:-.4px;font-weight:650;position:absolute;left:50%;transform:translateX(-50%);color:#384a66;text-shadow:0 1px 6px rgba(255,255,255,.9)}
+.icon-btn{width:36px;height:36px;border:1px solid var(--glass-border);border-radius:14px;background:var(--glass);box-shadow:var(--ui-shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#62748e;display:grid;place-items:center}
+.stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px}
+.solo{position:relative;height:min(340px,100%);flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;transform:scale(calc(1 + var(--pp) * .08));filter:blur(calc(var(--pp) * 5px));transform-origin:50% 90%}
+.solo img{position:relative;height:82%;max-height:278px;width:auto;transform-origin:50% 100%}
+.solo .shadow{position:absolute;bottom:2px;left:50%;width:124px;height:15px;border-radius:50%;background:rgba(60,40,20,.16);transform:translateX(-50%)}
+.side{position:absolute;right:0;top:34%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.side-group{width:44px;background:var(--glass);border:1px solid var(--glass-border);border-radius:21px;padding:8px 0;display:flex;flex-direction:column;align-items:center;font-size:10px;color:#75849b;box-shadow:var(--ui-shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.side-group button{width:42px;min-height:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.side-group button+button{border-top:1px solid #e7ebf380;padding-top:7px;margin-top:3px}
+.side-group button svg{width:19px;height:19px;stroke-width:1.6}
+.side .icon-btn{width:40px;height:40px;border-radius:17px;color:#75849b}
+.swipe-hint{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.3px;color:#758299;background:rgba(255,255,255,.72);border:1px solid #fff9;border-radius:12px;padding:4px 11px;white-space:nowrap;animation:nudgeC 2.4s ease-in-out infinite;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.actions{display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:end;gap:9px;flex-shrink:0;padding-top:10px}
+.actions button{height:84px;border:1px solid var(--glass-border);border-radius:22px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:550;color:#5b6c86;box-shadow:var(--ui-shadow)}
+.action-icon{display:grid;place-items:center;width:32px;height:30px;border-radius:11px;background:rgba(234,240,250,.82);color:#7189b1}
+.action-icon svg{width:19px;height:19px;stroke-width:1.6}
+.actions small{font-size:9px;color:#91a0b7;font-weight:400;line-height:1.1}
+.actions .home-btn{height:130px;margin-top:0;color:#3d6fc8;background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(241,247,255,.96));border-color:#e0eaff;box-shadow:0 5px 20px #3370ff16,inset 0 1px 0 #fff}
+.home-preview{width:calc(100% - 14px);max-width:108px;height:78px;flex-shrink:0;overflow:hidden;border:1px solid #fff;border-radius:8px;background:#fff2c2;box-shadow:0 2px 7px #35496814;pointer-events:none}
+.home-preview svg{width:100%;height:100%}
+.actions .home-btn small{color:#6b85ae;font-size:10px;display:flex;gap:4px;align-items:center}
+.actions .home-btn small:before{content:"";width:4px;height:4px;border-radius:50%;background:#7aab8b}
+.actions button:active{transform:scale(.97)}
+.toast{position:absolute;left:50%;top:calc(var(--top) + 80px);transform:translate(-50%,-10px);background:rgba(38,51,72,.9);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;font-size:12px;line-height:1.5;padding:11px 17px;border-radius:17px;box-shadow:0 8px 25px #26334820;opacity:0;transition:all .3s var(--ease);z-index:30;max-width:calc(100% - 36px);width:max-content;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.photo-overlay{position:absolute;inset:0;z-index:25;background:rgba(25,34,53,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:calc(var(--top) + 12px) 28px calc(var(--bottom) + 12px)}
+.photo-overlay[hidden]{display:none}
+.photo-card{width:100%;max-height:100%;background:#fff;border:1px solid #fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 15px 60px #15213b33}
+.photo-card h3{font-size:15px;margin:0;font-weight:600;flex-shrink:0}
+.photo-scroll{width:100%;min-height:0;overflow:auto;overscroll-behavior:contain;border-radius:10px;flex:1}
+.photo-card img{display:block;width:100%;object-fit:contain;border-radius:10px}
+.photo-hint{margin:0;color:#9b785d;font-size:10px;line-height:1.5;text-align:center;flex-shrink:0}
+.photo-hint[hidden]{display:none}
+.photo-overlay[data-story="true"] .photo-card{background:#fff8ed;border-color:#ffe5bd}
+.photo-overlay[data-story="true"] .photo-card h3{color:#b82c34}
+.photo-overlay[data-story="true"] .photo-buttons .primary{background:#b82c34}
+.photo-buttons{display:flex;gap:10px;width:100%;flex-shrink:0}
+.photo-buttons button{height:42px;flex:1;border-radius:12px;background:#f0f3f8;color:#65758e;font-size:12px;font-weight:600}
+.photo-buttons .primary{background:var(--blue);color:#fff}
+
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes nudge{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(-4px);opacity:1}}
+@keyframes nudgeC{0%,100%{transform:translate(-50%,0);opacity:.7}50%{transform:translate(-50%,-4px);opacity:1}}
+@keyframes zz{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(14px,-26px);opacity:0}}
+@keyframes cat{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
+.tail{transform-box:fill-box;transform-origin:0% 100%;animation:cat 1.8s ease-in-out infinite}
+.screen-glow{animation:glow 1.2s steps(2) infinite}
+@keyframes glow{50%{opacity:.75}}
+@media(max-width:360px){.coin-pill span,.coin-pill .sep{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none !important;transition:none !important}}
 </style>
+<link rel="stylesheet" href="room-experience.css?v=20261117-qpet">
+<link rel="stylesheet" href="growth.css?v=20261123-dimensions">
+<link rel="stylesheet" href="skill-tree.css?v=20261203zb">
+<link rel="stylesheet" href="tree-fullscreen.css?v=20261203zb">
 </head>
 <body>
-<div class="phone">
 
-  <div class="status">
-    <span>11:47</span>
-    <div class="icons">
-      <span>●●●●</span><span>📶</span><span>🔋</span><span class="bat">69</span>
+<div class="phone mine" id="phone" data-state="half">
+  <div class="statusbar"><span>9:00</span><span class="sig">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0ZM3.5 7a6.4 6.4 0 0 1 9 0l-1.3 1.3a4.6 4.6 0 0 0-6.4 0ZM1.3 4.8a9.5 9.5 0 0 1 13.4 0l-1.3 1.3a7.7 7.7 0 0 0-10.8 0Z"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg>
+  </span></div>
+
+  <!-- 资料卡底页 -->
+  <div class="profile">
+    <div class="p-top">
+      <div class="l"><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M9 13l2 2 4-4"/></svg>打卡</span></div>
+      <div class="r"><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>状态</span><span class="chip round"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></span></div>
+    </div>
+    <div class="p-card">
+      <div class="p-name"><i class="p-ava"></i><strong>沙拉酱</strong><em>切换账号</em></div>
+      <p class="p-sign">信彩虹总跟着薄雾会带来幸福</p>
+      <div class="p-tags"><span>穿搭</span><span>游戏</span><span>生活记录</span></div>
+      <div class="p-show"><img src="assets/characters/girl-puppy.png" alt=""></div>
+      <button class="p-show-btn" id="openSheet" aria-label="查看我的QQ秀形象"></button>
+      <span class="p-hint">点形象打开</span>
+    </div>
+    <div class="p-list">
+      <div class="p-row"><span class="row-icon"><svg viewBox="0 0 24 24"><path d="m8 4-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-2 3-4 3S9 6 8 4Z"/></svg></span><strong>我的装扮</strong><small>表达不一样的我</small><span class="chevron">›</span></div>
+      <div class="p-row"><span class="row-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 6a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 5"/></svg></span><strong>好友来访</strong><small>记录每一次相聚</small><span class="chevron">›</span></div>
+      <div class="p-row"><span class="row-icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m5 17 5-5 3 3 3-4 4 6"/></svg></span><strong>收藏的瞬间</strong><small>留下共同的记忆</small><span class="chevron">›</span></div>
     </div>
   </div>
+  <div class="dim" id="dim"></div>
 
-  <!-- ===== Hero ===== -->
-  <section class="hero">
-    <span class="deco d1">✨</span>
-    <span class="deco d2">🎵</span>
-    <span class="deco d3">❤️</span>
-    <span class="deco d4">✨</span>
+  <section class="sheet" id="sheet" aria-label="我的QQ秀">
 
-    <div class="badge"><i>🎪</i>玩法介绍</div>
-    <h1>来QQ秀<br><span class="grad">抓个好友</span>一起玩</h1>
-    <p class="sub">人越多越热闹，一起蹦迪一起钓鱼</p>
+    <!-- 房间（半屏与全屏共用） -->
+    <div class="home" id="home">
+      <div class="scene" id="scene">
+        <img class="room-background visible" id="room-bg-a" src="assets/rooms/dongriwoshi_1-1.png" alt="冬日卧室背景">
+        <img class="room-background" id="room-bg-b" alt="" aria-hidden="true">
+        <div class="room-props" id="room-props" aria-hidden="true"></div>
 
-    <div class="crew">
-      <div class="p p-l">
-        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-          <path d="M 12 28 Q 12 6 30 6 Q 48 6 48 28 Z" fill="#F58FA0"/>
-          <circle cx="30" cy="28" r="17" fill="#FFE3D1"/>
-          <path d="M 14 20 Q 16 11 25 9 Q 30 8 35 9 Q 44 11 46 20 Q 38 15 30 15 Q 22 15 14 20 Z" fill="#F58FA0"/>
-          <circle cx="24" cy="28" r="2.2" fill="#2A2A2A"/>
-          <circle cx="36" cy="28" r="2.2" fill="#2A2A2A"/>
-          <circle cx="24.8" cy="27.2" r=".7" fill="#fff"/>
-          <circle cx="36.8" cy="27.2" r=".7" fill="#fff"/>
-          <circle cx="19.5" cy="33" r="2.4" fill="#FFB6C0"/>
-          <circle cx="40.5" cy="33" r="2.4" fill="#FFB6C0"/>
-          <path d="M 27 35 Q 30 38 33 35" stroke="#D9806B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          <path d="M 16 44 Q 15 58 30 58 Q 45 58 44 44 Z" fill="#FFFFFF"/>
-          <path d="M 24 43.5 Q 30 48 36 43.5" stroke="#FFD6E2" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <circle cx="13" cy="48" r="3" fill="#FFE3D1"/>
-          <circle cx="47" cy="48" r="3" fill="#FFE3D1"/>
-          <ellipse cx="24" cy="58.5" rx="4" ry="2" fill="#4A5568"/>
-          <ellipse cx="36" cy="58.5" rx="4" ry="2" fill="#4A5568"/>
-        </svg>
+        <button class="dust pop d1" style="--d:600ms" aria-label="打扫灰尘"><svg viewBox="0 0 44 30" width="44" height="30"><g fill="#B9AFA5" opacity=".75"><circle cx="12" cy="18" r="8"/><circle cx="24" cy="14" r="10"/><circle cx="34" cy="19" r="7"/></g></svg></button>
+        <button class="dust pop d2" style="--d:640ms" aria-label="打扫灰尘"><svg viewBox="0 0 44 30" width="44" height="30"><g fill="#B9AFA5" opacity=".7"><circle cx="14" cy="18" r="7"/><circle cx="26" cy="16" r="9"/></g></svg></button>
+        <button class="dust pop d3" style="--d:680ms" aria-label="打扫灰尘"><svg viewBox="0 0 44 30" width="44" height="30"><g fill="#B9AFA5" opacity=".7"><circle cx="16" cy="17" r="8"/><circle cx="28" cy="19" r="6"/></g></svg></button>
+
+        <div class="char c-sofa pop" id="c-sofa" style="--d:420ms" data-slot="sofa"><span class="shadow"></span><img alt=""><div class="zzz"><span>Z</span><span>z</span><span>z</span></div><span class="name"></span></div>
+        <div class="char c-guest3 pop" id="c-guest3" style="--d:460ms" data-slot="guest3" hidden><span class="shadow"></span><img alt=""><span class="name"></span></div>
+        <div class="char c-guest4 pop" id="c-guest4" style="--d:500ms" data-slot="guest4" hidden><span class="shadow"></span><img alt=""><span class="name"></span></div>
+        <div class="char c-side pop" id="c-side" style="--d:520ms" data-slot="side"><span class="shadow"></span><img alt=""><span class="name"></span></div>
+        <div class="char c-main pop" id="c-main" style="--d:260ms" data-slot="main"><span class="shadow"></span><img alt=""><div class="zzz"><span>Z</span><span>z</span><span>z</span></div><span class="name"></span></div>
+
+        <div class="anchor" id="b-sofa"><div class="bubble pop" style="--d:820ms"></div></div>
+        <div class="anchor" id="b-side"><div class="bubble pop" style="--d:900ms"></div></div>
+        <div class="anchor" id="b-main"><div class="bubble pop" style="--d:1000ms"></div></div>
+        <div class="anchor" id="b-guest3" hidden><div class="bubble pop"></div></div>
+        <div class="anchor" id="b-guest4" hidden><div class="bubble pop"></div></div>
+
+        <div class="anchor below" id="m-sofa"><div class="menu"></div></div>
+        <div class="anchor below" id="m-side"><div class="menu"></div></div>
+        <div class="anchor below" id="m-main"><div class="menu"></div></div>
+        <div class="anchor below" id="m-guest3" hidden><div class="menu"></div></div>
+        <div class="anchor below" id="m-guest4" hidden><div class="menu"></div></div>
       </div>
 
-      <div class="p p-main">
-        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <path d="M 24 56 Q 24 12 60 12 Q 96 12 96 56 Z" fill="#8B5E3C"/>
-          <circle cx="60" cy="56" r="34" fill="#FFE3D1"/>
-          <path d="M 28 40 Q 32 22 50 18 Q 60 16 70 18 Q 88 22 92 40 Q 76 30 60 30 Q 44 30 28 40 Z" fill="#8B5E3C"/>
-          <circle cx="48" cy="56" r="4.4" fill="#2A2A2A"/>
-          <circle cx="72" cy="56" r="4.4" fill="#2A2A2A"/>
-          <circle cx="49.6" cy="54.4" r="1.5" fill="#fff"/>
-          <circle cx="73.6" cy="54.4" r="1.5" fill="#fff"/>
-          <circle cx="39" cy="67" r="5" fill="#FFB6C0"/>
-          <circle cx="81" cy="67" r="5" fill="#FFB6C0"/>
-          <path d="M 53 71 Q 60 78 67 71" stroke="#D9806B" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M 32 88 Q 30 116 60 116 Q 90 116 88 88 Z" fill="#5AA9F0"/>
-          <path d="M 50 86 Q 60 96 70 86" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8" stroke-linecap="round"/>
-          <path d="M 60 98 l 2 4 4.4 .6 -3.2 3.1 .8 4.4 -4 -2.1 -4 2.1 .8 -4.4 -3.2 -3.1 4.4 -.6 z" fill="#fff" opacity=".9"/>
-          <circle cx="26" cy="96" r="6" fill="#FFE3D1"/>
-          <circle cx="94" cy="96" r="6" fill="#FFE3D1"/>
-          <ellipse cx="48" cy="117" rx="8" ry="4" fill="#4A5568"/>
-          <ellipse cx="72" cy="117" rx="8" ry="4" fill="#4A5568"/>
-          <path d="M 60 2 C 56 -4 48 -4 48 4 C 48 10 60 18 60 18 C 60 18 72 10 72 4 C 72 -4 64 -4 60 2 Z" fill="#FF6B8A"/>
-        </svg>
+      <div class="h-top">
+        <button class="h-back pop chrome" style="--d:300ms" id="back" aria-label="返回形象"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="room-heading pop chrome" style="--d:300ms"><h2 class="room-title" id="room-title"></h2><span class="room-style" id="room-style"></span><span class="room-presence" id="room-presence"></span><button class="rel-chip" id="rel-chip" aria-label="查看好友关系"></button></div>
       </div>
+      <nav class="room-tools pop chrome" style="--d:380ms" id="room-tools" aria-label="房间工具">
+        <button class="room-tool owner-tool" data-tool="settings" aria-label="设置"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button>
+        <button class="room-tool owner-tool" data-tool="decorate" aria-label="布置"><svg viewBox="0 0 24 24"><path d="m5 14 8-9a3 3 0 0 1 4 4l-8 8H5ZM5 14l4 3M5 17v3h3"/></svg></button>
+        <button class="room-tool" data-tool="note" aria-label="留言板"><svg viewBox="0 0 24 24"><path d="M6 8V6a6 6 0 0 1 12 0v2M4 8h16v13H4Z"/></svg><span class="tool-count" id="room-message-count">0</span></button>
+        <button class="room-tool" id="take-photo" aria-label="拍照"><svg viewBox="0 0 24 24"><path d="M5 7h3l2-3h4l2 3h4v13H4V10M4 3v5M1.5 5.5h5"/><circle cx="12" cy="13" r="4"/></svg></button>
+        <button class="room-tool like-tool" data-tool="like" aria-label="点赞" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 10v10H4V10ZM8 10l5-7c2 0 2 2 1 6h5a2 2 0 0 1 2 2l-2 7a3 3 0 0 1-3 2H8"/></svg><span id="room-like-count">0</span></button>
+      </nav>
+      <div class="h-bottom pop chrome" style="--d:420ms">
+        <div class="room-actions" id="room-actions" role="group" aria-label="房间操作"></div>
+        <nav class="strip" id="strip" aria-label="切换到好友的家"></nav>
+      </div>
+    </div>
 
-      <div class="p p-r">
-        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-          <path d="M 12 28 Q 12 6 30 6 Q 48 6 48 28 Z" fill="#3A2E39"/>
-          <circle cx="30" cy="28" r="17" fill="#FFE3D1"/>
-          <path d="M 14 20 Q 16 11 25 9 Q 30 8 35 9 Q 44 11 46 20 Q 38 15 30 15 Q 22 15 14 20 Z" fill="#3A2E39"/>
-          <circle cx="24" cy="28" r="2.2" fill="#2A2A2A"/>
-          <circle cx="36" cy="28" r="2.2" fill="#2A2A2A"/>
-          <circle cx="24.8" cy="27.2" r=".7" fill="#fff"/>
-          <circle cx="36.8" cy="27.2" r=".7" fill="#fff"/>
-          <circle cx="19.5" cy="33" r="2.4" fill="#FFB6C0"/>
-          <circle cx="40.5" cy="33" r="2.4" fill="#FFB6C0"/>
-          <path d="M 27 35 Q 30 38 33 35" stroke="#D9806B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          <path d="M 16 44 Q 15 58 30 58 Q 45 58 44 44 Z" fill="#FFD988"/>
-          <path d="M 24 43.5 Q 30 48 36 43.5" stroke="#FFF0CE" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <circle cx="13" cy="48" r="3" fill="#FFE3D1"/>
-          <circle cx="47" cy="48" r="3" fill="#FFE3D1"/>
-          <ellipse cx="24" cy="58.5" rx="4" ry="2" fill="#4A5568"/>
-          <ellipse cx="36" cy="58.5" rx="4" ry="2" fill="#4A5568"/>
-        </svg>
+    <!-- 半屏：看形象 -->
+    <div class="half" id="half">
+      <div class="grab"></div>
+      <div class="h-head">
+        <span class="coin-pill" id="coin-pill" role="button" tabindex="0" aria-label="我的秀米，点开钱包" style="cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFC93D"/><circle cx="12" cy="12" r="6.5" fill="#FFB300"/></svg><b id="coin-num" style="font-weight:650">230</b><i class="sep"></i><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 4-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-2 3-4 3S9 6 8 4Z"/></svg>秀米</span></span>
+        <h2>我的QQ秀</h2>
+        <button class="icon-btn" aria-label="设置"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="m9.5 3-.7 2.3-2 .9-2.2-.6-1.7 2.8 1.6 1.7v2.4L3 14.3l1.6 2.8 2.3-.5 2 .9.6 2.5h3.2l.8-2.3 2-.9 2.2.6 1.7-2.8-1.6-1.7v-2.4L21 8.7l-1.6-2.8-2.3.5-2-.9-.6-2.5Z"/></svg></button>
+      </div>
+      <div class="stage">
+        <button class="g-nudge" id="g-nudge" hidden></button>
+        <div class="side">
+          <div class="side-group">
+            <button class="g-entry" id="g-entry" aria-label="打开我的身份卡"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.6 1.6-2.2 2.5-2.2s1.9.6 2.5 2.2M14 10h4M14 13.5h3"/></svg>身份卡<i class="g-entry-dot"></i></button>
+            <button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"/></svg>124</button>
+            <button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 5l7 7-7 7M21 12H10a7 7 0 0 0-7 7"/></svg>分享</button>
+          </div>
+          <button class="icon-btn" aria-label="声音"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4ZM16 9a4 4 0 0 1 0 6"/></svg></button>
+        </div>
+        <div class="solo"><span class="shadow"></span><img src="assets/characters/girl-puppy.png" alt="我的QQ秀形象"></div>
+        <span class="swipe-hint"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg>上划进入我的家</span>
+      </div>
+      <div class="actions">
+        <button><span class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m8 4-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-2 3-4 3S9 6 8 4Z"/></svg></span><span>换装扮</span></button>
+        <button class="home-btn" id="enterHome"><span class="home-preview" id="home-preview" aria-hidden="true"></span><span>我的家</span><small id="home-entry-status">2位好友在家</small></button>
+        <button><span class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="6" r="3"/><path d="M8 20v-5a4 4 0 0 1 8 0v5M5 20h14"/></svg></span><span>去展柜</span></button>
       </div>
     </div>
   </section>
 
-  <!-- ===== 三步流程 ===== -->
-  <div class="flow">
-    <div class="step">
-      <div class="dot" style="background:linear-gradient(140deg,#6FB6F5,#2E86E0);box-shadow:0 6px 16px rgba(46,134,224,.32)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 11a4 4 0 1 0-8 0"/><path d="M3 21v-1.6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4V21"/><path d="M19 4v5M16.5 6.5h5"/>
-        </svg>
-      </div>
-      <div class="lb">抓好友</div>
-      <div class="lb2">拉人进秀场</div>
-    </div>
-    <div class="link"></div>
-    <div class="step">
-      <div class="dot" style="background:linear-gradient(140deg,#FFD75E,#FFA800);box-shadow:0 6px 16px rgba(255,176,32,.32)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <ellipse cx="12" cy="6.5" rx="7.5" ry="3.2"/><path d="M4.5 6.5v11c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2v-11"/>
-          <path d="M4.5 12c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2"/>
-        </svg>
-      </div>
-      <div class="lb">赚秀米</div>
-      <div class="lb2">好友越多越多</div>
-    </div>
-    <div class="link"></div>
-    <div class="step">
-      <div class="dot" style="background:linear-gradient(140deg,#FFA8BC,#FF6B96);box-shadow:0 6px 16px rgba(255,123,169,.32)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20.4 4.6 16 2.5a4 4 0 0 1-8 0L3.6 4.6 2 8.9l3.5 1.2V21h13V10.1L22 8.9z"/>
-        </svg>
-      </div>
-      <div class="lb">换装扮</div>
-      <div class="lb2">秀米兑好物</div>
+  <div class="photo-overlay" id="photo-overlay" role="dialog" aria-modal="true" aria-labelledby="photo-title" hidden>
+    <div class="photo-card">
+      <h3 id="photo-title">我们的合影</h3>
+      <div class="photo-scroll" id="photo-scroll"><img id="photo-preview" alt="房间合影预览"></div>
+      <p class="photo-hint" id="photo-hint" hidden>下滑查看今日故事 · 照片与故事一起保存</p>
+      <div class="photo-buttons"><button id="close-photo">关闭</button><button id="save-photo" class="primary">保存照片</button></div>
     </div>
   </div>
-
-  <!-- ===== 玩法卡 ===== -->
-  <div class="cards">
-
-    <div class="card">
-      <div class="thumb t-blue">
-        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-          <g>
-            <circle cx="24" cy="32" r="12" fill="#FFE3D1"/>
-            <path d="M 13 28 Q 13 15 24 15 Q 35 15 35 28 Q 28 21 24 21 Q 20 21 13 28 Z" fill="#F58FA0"/>
-            <circle cx="20" cy="32" r="1.3" fill="#2A2A2A"/>
-            <circle cx="28" cy="32" r="1.3" fill="#2A2A2A"/>
-            <path d="M 22 36 Q 24 37.6 26 36" stroke="#D9806B" stroke-width="1" fill="none" stroke-linecap="round"/>
-            <circle cx="16.5" cy="35" r="1.6" fill="#FFB6C0"/>
-            <circle cx="31.5" cy="35" r="1.6" fill="#FFB6C0"/>
-          </g>
-          <g>
-            <circle cx="58" cy="26" r="11" fill="#FFE3D1"/>
-            <path d="M 48 22 Q 48 11 58 11 Q 68 11 68 22 Q 62 17 58 17 Q 54 17 48 22 Z" fill="#3A2E39"/>
-            <circle cx="54" cy="26" r="1.2" fill="#2A2A2A"/>
-            <circle cx="62" cy="26" r="1.2" fill="#2A2A2A"/>
-            <path d="M 56 30 Q 58 31.6 60 30" stroke="#D9806B" stroke-width="1" fill="none" stroke-linecap="round"/>
-            <circle cx="51" cy="29" r="1.5" fill="#FFB6C0"/>
-            <circle cx="65" cy="29" r="1.5" fill="#FFB6C0"/>
-          </g>
-          <g>
-            <circle cx="44" cy="58" r="12" fill="#FFE3D1"/>
-            <path d="M 33 54 Q 33 41 44 41 Q 55 41 55 54 Q 48 47 44 47 Q 40 47 33 54 Z" fill="#C08A5E"/>
-            <circle cx="40" cy="58" r="1.3" fill="#2A2A2A"/>
-            <circle cx="48" cy="58" r="1.3" fill="#2A2A2A"/>
-            <path d="M 42 62 Q 44 63.6 46 62" stroke="#D9806B" stroke-width="1" fill="none" stroke-linecap="round"/>
-            <circle cx="36.5" cy="61" r="1.6" fill="#FFB6C0"/>
-            <circle cx="51.5" cy="61" r="1.6" fill="#FFB6C0"/>
-          </g>
-          <path d="M 40 14 C 37 10 31 10 31 15 C 31 19 40 25 40 25 C 40 25 49 19 49 15 C 49 10 43 10 40 14 Z" fill="#FF6B8A"/>
-        </svg>
-      </div>
-      <div class="body">
-        <div class="h"><span class="tt">抓好友进秀场</span><span class="tg tg-red">核心</span></div>
-        <div class="d">每抓 1 人 <b>+1 抓人次数</b>，人越多秀米产出越快</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="thumb t-gold">
-        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-          <path d="M 20 56 Q 19 72 40 72 Q 61 72 60 56 Z" fill="#8B7CF6"/>
-          <circle cx="40" cy="40" r="19" fill="#FFE3D1"/>
-          <path d="M 24 34 Q 26 24 34 22 Q 40 21 44 23 Q 40 27 40 31 Q 40 27 35 30 Q 27 32 27 38 Z" fill="#8B5E3C"/>
-          <circle cx="34" cy="40" r="2.3" fill="#2A2A2A"/>
-          <circle cx="46" cy="40" r="2.3" fill="#2A2A2A"/>
-          <circle cx="34.8" cy="39.2" r=".75" fill="#fff"/>
-          <circle cx="46.8" cy="39.2" r=".75" fill="#fff"/>
-          <circle cx="29" cy="47" r="2.2" fill="#FFB6C0"/>
-          <circle cx="51" cy="47" r="2.2" fill="#FFB6C0"/>
-          <path d="M 37 46 Q 40 49 43 46" stroke="#D9806B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          <circle cx="20" cy="51" r="2.8" fill="#FFE3D1"/>
-          <circle cx="60" cy="51" r="2.8" fill="#FFE3D1"/>
-          <ellipse cx="33" cy="73" rx="4" ry="1.8" fill="#4A5568"/>
-          <ellipse cx="47" cy="73" rx="4" ry="1.8" fill="#4A5568"/>
-          <path d="M 24 26 L 56 26 L 40 6 Z" fill="#A78BFA"/>
-          <ellipse cx="40" cy="26" rx="16" ry="3" fill="#8B7CF6"/>
-          <circle cx="40" cy="13" r="2.2" fill="#FFE38A"/>
-          <line x1="60" y1="48" x2="70" y2="58" stroke="#8B5E2B" stroke-width="2" stroke-linecap="round"/>
-          <path d="M 70 58 L 66 55 M 70 58 L 67 61 M 70 58 L 75 57 M 70 58 L 73 63" stroke="#FFE38A" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="14" cy="18" r="1.4" fill="#FFD54F"/>
-          <circle cx="66" cy="20" r="1" fill="#FFD54F"/>
-        </svg>
-      </div>
-      <div class="body">
-        <div class="h"><span class="tt">秀米换装扮</span><span class="tg tg-blue">收集</span></div>
-        <div class="d">秀米能换<em>超多好看的装扮</em>，约 4.3 天换 1 件</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="thumb t-mint">
-        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-          <path d="M 21 56 Q 20 72 40 72 Q 60 72 59 56 Z" fill="#3FC9BC"/>
-          <circle cx="40" cy="40" r="18" fill="#FFE3D1"/>
-          <path d="M 24 34 Q 25 24 34 22 Q 40 21 44 23 Q 40 27 40 31 Q 40 27 35 30 Q 27 32 27 38 Z" fill="#3A2E39"/>
-          <circle cx="34" cy="40" r="2.2" fill="#2A2A2A"/>
-          <circle cx="46" cy="40" r="2.2" fill="#2A2A2A"/>
-          <circle cx="34.8" cy="39.2" r=".75" fill="#fff"/>
-          <circle cx="46.8" cy="39.2" r=".75" fill="#fff"/>
-          <circle cx="30" cy="46" r="2" fill="#FFB6C0"/>
-          <circle cx="50" cy="46" r="2" fill="#FFB6C0"/>
-          <path d="M 37 46 Q 40 48 43 46" stroke="#D9806B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          <circle cx="21" cy="51" r="2.6" fill="#FFE3D1"/>
-          <circle cx="59" cy="51" r="2.6" fill="#FFE3D1"/>
-          <ellipse cx="33" cy="73" rx="3.8" ry="1.6" fill="#4A5568"/>
-          <ellipse cx="47" cy="73" rx="3.8" ry="1.6" fill="#4A5568"/>
-          <g fill="#FFD54F">
-            <path d="M 16 20 L 18 25 L 23 25.5 L 19 29 L 20 34 L 16 31 L 12 34 L 13 29 L 9 25.5 L 14 25 Z"/>
-            <path d="M 64 18 L 65.5 22 L 69 22.5 L 66.5 25 L 67 28.5 L 64 26.5 L 61 28.5 L 61.5 25 L 59 22.5 L 62.5 22 Z" transform="scale(.7) translate(28 8)"/>
-            <circle cx="62" cy="58" r="1.8"/>
-            <circle cx="14" cy="58" r="1.4"/>
-          </g>
-        </svg>
-      </div>
-      <div class="body">
-        <div class="h"><span class="tt">经验解锁技能</span><span class="tg tg-blue">成长</span></div>
-        <div class="d"><b>等级越高</b>，抓人次数越多，玩法越丰富</div>
-      </div>
-    </div>
-
+  <div class="tree-fullscreen" id="tree-fullscreen" role="dialog" aria-modal="true" aria-labelledby="tree-fs-title" hidden>
+    <div class="tree-fs-bg"></div>
+    <div class="tree-fs-stage" id="tree-fs-stage"></div>
   </div>
+  <header class="tree-fs-head" id="tree-fs-head" hidden>
+    <button class="tree-fs-back" id="tree-fs-back" aria-label="返回我的家"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div><h2 id="tree-fs-title">我的表达能力树</h2><p>我站在中间，能力从背后长出来</p></div>
+    <span class="tree-fs-lv" id="tree-fs-lv"></span>
+  </header>
+  <div class="tree-fs-detail" id="tree-fs-detail" hidden></div>
 
-  <div class="cta">快去好友秀场玩玩 →</div>
-  <div class="home"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="home-indicator"></div>
 </div>
+
+<script src="assets/vendor/html2canvas-1.4.1.min.js"></script>
+<script src="room-keepsake.js?v=20261116-keepsake"></script>
+<script src="room-layouts.js?v=20261117-newhomes"></script>
+<script src="room-resident.js?v=20261115-game"></script>
+<script src="room-social.js?v=20261117-newhomes"></script>
+<script src="room-pet.js?v=20261117-qpet"></script>
+<script src="growth.js?v=20261123-dimensions"></script>
+<script src="skill-tree.js?v=20261203zb"></script>
+<script src="tree-fullscreen.js?v=20261203zb"></script>
+<script src="room-experience.js?v=20261122-xiumi-intent"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const phone = $('phone'), sheet = $('sheet'), scene = $('scene');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+  // ---------- 数据：我的家 + 好友的家 ----------
+  const characterAsset = (name, still = false) => `assets/characters/${name}.${reduce || still ? 'png' : 'webp'}`;
+  const stillAsset = src => src.replace(/\.webp$/, '.png');
+  const ME = { img:characterAsset('girl-puppy'), name:'我', head:.02 };
+  document.querySelectorAll('.solo img,.p-show img').forEach(img => img.src = ME.img);
+  const ROOMS = window.QQ_SHOW_ROOMS;
+  const ASSET_ROOT = 'assets/rooms/';
+  const roomReady = new Map();
+  function prepareRoom(id) {
+    if (!roomReady.has(id)) {
+      const room = ROOMS[id];
+      const files = [room.background, ...experience.getLayers(id).map(layer => layer.file)];
+      roomReady.set(id, Promise.all(files.map(file => {
+        const image = new Image();
+        image.src = ASSET_ROOT + file;
+        return image.decode();
+      })));
+    }
+    return roomReady.get(id);
+  }
+  const HOMES = [
+    { id:'me', owner:'我家', thumb:ME.img, title:'沙拉酱的家', mine:true,
+      main:{ ...ME } },
+    { id:'yoru', owner:'小夜', thumb:characterAsset('boy-sweater',true), title:'小夜的家', persona:'爱喝茶、看书',
+      main:{ img:characterAsset('boy-sweater'), name:'小夜', head:.02 } },
+    { id:'bai', owner:'小白', thumb:characterAsset('girl-cap',true), title:'小白的家',
+      main:{ img:characterAsset('girl-cap'), name:'小白', head:.02 } },
+    { id:'qing', owner:'阿青', thumb:characterAsset('boy-purple',true), title:'阿青的家',
+      main:{ img:characterAsset('boy-purple'), name:'阿青', head:.02 },
+      companion:{ img:characterAsset('xulun'), name:'徐伦', characterId:'xulun', head:.02 } },
+    { id:'kole', owner:'可乐酱', thumb:characterAsset('boy-glasses',true), title:'可乐酱的家',
+      main:{ img:characterAsset('boy-glasses'), name:'可乐酱', head:.02 } },
+    { id:'xiaomei', owner:'小美', thumb:characterAsset('xiaomei',true), title:'小美的家',
+      main:{ img:characterAsset('xiaomei'), name:'小美', head:.02 } },
+    { id:'haodaer', owner:'好大儿', entryLabel:'新春团圆', thumb:characterAsset('haodaer',true), title:'好大儿和乖女儿的家',
+      main:{ img:characterAsset('haodaer'), name:'好大儿', head:.02, scale:.8 },
+      companion:{ img:characterAsset('guainver'), name:'乖女儿', characterId:'guainver', head:.02 } },
+    { id:'xiaohei', owner:'小黑', thumb:characterAsset('xiaohei',true), title:'小黑的家',
+      main:{ img:characterAsset('xiaohei'), name:'小黑', head:.02 } },
+    { id:'lina', owner:'丽娜', thumb:characterAsset('lina',true), title:'丽娜的家',
+      main:{ img:characterAsset('lina'), name:'丽娜', head:.02 } }
+  ];
+  const ACTION_ICONS = {
+    play:'<path d="m9 5 11 7-11 7Z"/>',
+    gift:'<path d="M4 11h16v9H4ZM2 7h20v4H2ZM12 7v13M12 7C9 2 5 4 7 7m5 0c3-5 7-3 5 0"/>',
+    note:'<path d="M5 3h14v18H5ZM8 8h8M8 12h8M8 16h5"/>',
+    edit:'<path d="M4 20h16M6 16l9-9 3 3-9 9H6Z"/>',
+    invite:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M19 8v6M16 11h6"/>',
+    join:'<path d="M4 11 12 4l8 7v9h-6v-6h-4v6H4ZM8 11h8"/>',
+    leave:'<path d="M10 4H4v16h6M9 12h11m-4-4 4 4-4 4"/>',
+    clean:'<path d="m16 3-5 9M8 10l8 5-4 7-9-5Z"/>',
+    water:'<path d="M12 3s-6 8-6 12a6 6 0 0 0 12 0c0-4-6-12-6-12Z"/>'
+  };
+  const CHARACTER = { w:120, h:190 };
+  const SLOTS = { main:{ x:195, top:465 }, side:{ x:310, top:465 }, sofa:{ x:100, top:360 }, guest3:{ x:275, top:330 }, guest4:{ x:75, top:465 } };
+  function personPosition(h, slot) {
+    const positions = Object.fromEntries(Object.entries(SLOTS).map(([k,s]) => [k,{...s}]));
+    const person = h[slot], sleeper = Object.keys(SLOTS).find(k => h[k]?.sleeping);
+    if (h.mine && sleeper && sleeper !== 'sofa') [positions[sleeper],positions.sofa] = [positions.sofa,positions[sleeper]];
+    const s = positions[slot];
+    if (!h.mine && !h.side) s.x = 195;
+    if (h.id === 'bai' && slot === h.selfSlot && person.pose !== 'together') s.top = 503;
+    if (h.id === 'yoru' && slot === 'main' && person.pose === 'normal') { s.x=150; s.top=450; }
+    if (h.id === 'qing') {
+      if (slot === 'main') { s.x=140; s.top=429; }
+      else if (slot === 'guest3') { s.x=230; s.top=429; }
+      else if (slot === h.selfSlot) { s.x=315; s.top=507; }
+    }
+    if (h.id === 'haodaer') {
+      if (slot === 'main') { s.x=119; s.top=405; }
+      else if (slot === 'guest3') { s.x=259; s.top=405; }
+      else if (slot === h.selfSlot) { s.x=321; s.top=508; }
+    }
+    if (h.id === 'xiaohei') {
+      if (slot === 'main') { s.x=208; s.top=439; }
+      else if (slot === h.selfSlot) { s.x=311; s.top=485; }
+    }
+    if (h.id === 'lina') {
+      if (slot === 'main') { s.x=205; s.top=374; }
+      else if (slot === h.selfSlot) { s.x=309; s.top=485; }
+    }
+    if (person.sleeping || person.pose === 'sleep') { s.x = Math.max(100,Math.min(290,s.x)); s.top -= 15; }
+    return s;
+  }
+  HOMES.forEach(h => ['main','side','sofa'].forEach(k => h[k] && (new Image().src = h[k].img)));
+
+  // ---------- 渲染一个家 ----------
+  let cur = 'me';
+  const homeById = id => HOMES.find(h => h.id === id);
+  const resident = window.createRoomResident({ phone, scene, reduce });
+  const keepsake = window.createFestivalKeepsake();
+  const social = window.createRoomSocial({ phone, scene, reduce, keepsake });
+  const pet = window.createRoomPet({ phone, scene, reduce });
+  const growth = window.createGrowth({ phone, homes:HOMES, notify:msg => toast(msg),
+    panel:(title, html, handler) => experience.panel(title, html, handler), closePanel:() => experience.close(), visit:id => visitFriend(id),
+    refresh:() => { renderHome(homeById(cur)); renderHomeEntry(); } });
+  const experience = window.createRoomExperience({ phone, sheet, scene, homes:HOMES, layouts:ROOMS, growth,
+    assetRoot:ASSET_ROOT, characterAsset, resident, social, pet, notify:msg => toast(msg), navigate:id => { if (id !== cur) switchHome(id); },
+    refresh:() => { applyTheme(cur); renderHome(homeById(cur)); renderHomeEntry(); }
+  });
+  window.skillTree = window.createSkillTree({ growth,
+    panel:(title, html, handler) => experience.panel(title, html, handler),
+    closePanel:() => experience.close(), toast:msg => toast(msg) });
+  window.treeFullscreen = window.createTreeFullscreen({ growth, toast:msg => toast(msg) });
+  if (new URLSearchParams(location.search).get('mode') === 'showcase') {
+    setTimeout(() => { if (window.treeFullscreen) window.treeFullscreen.open(); }, 1100);
+  }
+  function renderHomeEntry() {
+    const h = experience.getHome(homeById('me'));
+    const visitors = h.visitors;
+    $('home-entry-status').textContent = experience.entryText();
+    $('enterHome').setAttribute('aria-label', `进入我的家，${visitors.length}/4位好友在家，${visitors.map(friend => friend.owner).join('、')}`);
+    const room = ROOMS.me;
+    const image = (src, x, y, width, height, attrs = '') => `<image href="${src}" x="${x}" y="${y}" width="${width}" height="${height}" ${attrs}/>`;
+    $('home-preview').innerHTML = `<svg viewBox="0 350 390 350" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">` +
+      image(ASSET_ROOT + room.background, 0, 0, 390, 844) +
+      experience.getLayers('me').map(layer => image(ASSET_ROOT + layer.file, layer.x, layer.y, layer.w, 844, 'preserveAspectRatio="xMinYMin meet"')).join('') +
+      ['sofa','guest3','guest4','side','main'].filter(slot => h[slot]).map(slot => {
+        const s = personPosition(h,slot), person = h[slot];
+        const rotation = person.sleeping || person.pose === 'sleep' ? -75 : person.pose === 'together' ? slot === h.selfSlot ? 5 : -5 : 0;
+        const scale = person.scale || 1;
+        return `<g transform="rotate(${rotation} ${s.x} ${s.top+CHARACTER.h/2})">${image(stillAsset(person.img),s.x-CHARACTER.w*scale/2,s.top+CHARACTER.h*(1-scale),CHARACTER.w*scale,CHARACTER.h*scale)}</g>`;
+      }).join('') + '</svg>';
+  }
+  renderHomeEntry();
+
+  let backgroundSlot = 0;
+  function applyTheme(id) {
+    const room = ROOMS[id];
+    const backgrounds = [$('room-bg-a'), $('room-bg-b')];
+    const source = ASSET_ROOT + room.background;
+    if (backgrounds[backgroundSlot].getAttribute('src') !== source) {
+      const nextSlot = 1 - backgroundSlot;
+      backgrounds[nextSlot].src = source;
+      backgrounds[nextSlot].alt = room.label + '背景';
+      backgrounds[nextSlot].removeAttribute('aria-hidden');
+      backgrounds[nextSlot].classList.add('visible');
+      backgrounds[backgroundSlot].classList.remove('visible');
+      backgrounds[backgroundSlot].setAttribute('aria-hidden', 'true');
+      backgroundSlot = nextSlot;
+    }
+    $('room-props').innerHTML = experience.getLayers(id).map(layer =>
+      `<img class="room-prop pop" src="${ASSET_ROOT + layer.file}" alt="" data-item="${layer.label}" style="left:${layer.x}px;top:${layer.y}px;width:${layer.w}px;--d:${layer.delay}ms">`
+    ).join('');
+    sheet.style.background = room.color;
+    phone.classList.toggle('night', room.night);
+    phone.dataset.room = id;
+  }
+
+  const sceneElement = (root, id) => root === scene ? $(id) : root.querySelector(`[data-scene-id="${id}"]`);
+  function fillBubble(id, data, root = scene) {
+    const a = sceneElement(root, id);
+    a.hidden = !data || !data.bubble;
+    if (a.hidden) return;
+    a.firstElementChild.innerHTML = data.bubble + (data.sub ? `<small>${data.sub}</small>` : '');
+  }
+  function fillMenu(id, data, root = scene) {
+    const a = sceneElement(root, id), m = a.firstElementChild;
+    m.classList.remove('open');
+    a.hidden = !data || !data.menu;
+    m.replaceChildren();
+    if (!a.hidden) data.menu.forEach((item, i) => {
+      const button = document.createElement('button');
+      button.className = i ? 'ghost' : '';
+      button.textContent = item.label;
+      button.dataset.personAction = item.action;
+      button.dataset.slot = id.replace('m-', '');
+      m.append(button);
+    });
+  }
+
+  function renderScene(h, root = scene) {
+    h = experience.getHome(h);
+    const get = id => sceneElement(root, id);
+    root.dataset.mine = String(!!h.mine);
+    root.dataset.exRoom = h.id;
+    ['main','side','sofa','guest3','guest4'].forEach(k => {
+      const el = get('c-' + k), d = h[k];
+      el.hidden = !d;
+      fillBubble('b-' + k, d, root); fillMenu('m-' + k, d, root);
+      if (!d) return;
+      const s = personPosition(h,k);
+      Object.assign(el.style,{left:(s.x-CHARACTER.w/2)+'px',top:s.top+'px',width:CHARACTER.w+'px',height:CHARACTER.h+'px'});
+      el.querySelector('img').src = d.img;
+      el.style.setProperty('--character-scale',d.scale || 1);
+      el.querySelector('.name').textContent = d.name;
+      growth.tagName(el.querySelector('.name'), d.characterId);
+      const tap = !!d.menu;
+      el.classList.toggle('tap', tap);
+      tap ? (el.setAttribute('role', 'button'), el.tabIndex = 0, el.setAttribute('aria-label', d.name + '，' + (d.sub || ''))) : (el.removeAttribute('role'), el.removeAttribute('tabindex'), el.removeAttribute('aria-label'));
+      const b = get('b-' + k);
+      b.style.top = (s.top + CHARACTER.h * (d.head || 0) - 4) + 'px';
+      b.style.left = s.x + 'px';
+      const bubbleHalf = b.offsetWidth / 2;
+      b.style.left = clamp(s.x, bubbleHalf + 8, 390 - bubbleHalf - 8) + 'px';
+      const m = get('m-' + k);
+      m.style.top = (s.top + CHARACTER.h + 26) + 'px';
+      m.style.left = s.x + 'px';
+      const menuHalf = m.offsetWidth / 2;
+      m.style.left = clamp(s.x, menuHalf + 8, 390 - menuHalf - 8) + 'px';
+    });
+    experience.syncScene(root, h);
+  }
+
+  function renderHome(h) {
+    renderScene(h);
+    phone.classList.toggle('mine', !!h.mine);
+    $('home').setAttribute('aria-label', h.title);
+    $('room-actions').innerHTML = experience.getActions(h.id).map(([label, icon, action], i) =>
+      `<button class="${i ? '' : 'primary'}" data-action="${action}"><svg viewBox="0 0 24 24">${ACTION_ICONS[icon]}</svg>${label}</button>`
+    ).join('');
+    $('room-title').textContent = h.title;
+    $('room-style').textContent = h.persona || ROOMS[h.id].label;
+    $('room-presence').textContent = experience.roomStatus(h.id);
+    growth.syncRoom(h.id);
+    document.querySelectorAll('.thumb[data-id]').forEach(t => {
+      t.setAttribute('aria-current',String(t.dataset.id === h.id));
+      t.querySelector('.tag').textContent = t.dataset.id === 'me' ? experience.entryText().replace('位好友在家','好友') : experience.roomStatus(t.dataset.id);
+    });
+    const strip = $('strip'), selected = strip.querySelector('.thumb[aria-current="true"]');
+    if (selected) {
+      const item = selected.getBoundingClientRect(), bounds = strip.getBoundingClientRect();
+      const offset = item.left < bounds.left + 12 ? item.left - bounds.left - 12
+        : item.right > bounds.right - 12 ? item.right - bounds.right + 12 : 0;
+      if (offset) strip.scrollTo({
+        left:clamp(selected.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2, 0, strip.scrollWidth - strip.clientWidth),
+        behavior:reduce ? 'instant' : 'smooth'
+      });
+    }
+  }
+
+  // 底部缩略图
+  $('strip').innerHTML = HOMES.map(h => {
+    return `<button class="thumb" data-id="${h.id}" aria-label="去${h.title} · ${ROOMS[h.id].label}">
+      <span class="mini">
+        <img class="room-thumb" src="${ASSET_ROOT}thumb-${h.id}.webp" alt="${ROOMS[h.id].label}缩略图">
+        <span class="tag ${!h.mine && !h.away ? 'on' : ''} ${h.away ? 'away' : ''}">${experience.roomStatus(h.id)}</span>
+      </span><b>${h.entryLabel || h.owner}</b></button>`;
+  }).join('') + `<button class="thumb add" data-say="邀请好友来家里"><span class="mini"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><b>邀请</b></button>`;
+
+  let swapping = false, switchVersion = 0, swipePreview = null, roomX = 0;
+  function adjacentHome(direction) {
+    const index = HOMES.findIndex(h => h.id === cur);
+    return HOMES[(index + direction + HOMES.length) % HOMES.length].id;
+  }
+  function resetRoomSwipe() {
+    if (swipePreview) swipePreview.element.remove();
+    swipePreview = null;
+    roomX = 0;
+    scene.style.setProperty('--room-x', '0px');
+    scene.classList.remove('sliding-in');
+  }
+  function previewRoom(id, direction) {
+    if (swipePreview && swipePreview.id === id && swipePreview.direction === direction) return;
+    if (swipePreview) swipePreview.element.remove();
+    const root = scene.cloneNode(true), room = ROOMS[id];
+    root.removeAttribute('id');
+    root.classList.remove('sliding-in');
+    root.classList.add('room-snapshot');
+    root.setAttribute('aria-hidden', 'true');
+    root.inert = true;
+    root.querySelectorAll('[id]').forEach(el => { el.dataset.sceneId = el.id; el.removeAttribute('id'); });
+    root.querySelectorAll('.room-background').forEach((img, i) => {
+      img.src = ASSET_ROOT + room.background;
+      img.classList.toggle('visible', i === 0);
+    });
+    sceneElement(root, 'room-props').innerHTML = experience.getLayers(id).map(layer =>
+      `<img class="room-prop pop" src="${ASSET_ROOT + layer.file}" alt="" data-item="${layer.label}" style="left:${layer.x}px;top:${layer.y}px;width:${layer.w}px">`
+    ).join('');
+    root.style.setProperty('--room-x', (roomX + direction * phone.clientWidth) + 'px');
+    scene.after(root);
+    renderScene(homeById(id), root);
+    swipePreview = { id, direction, width:phone.clientWidth, element:root };
+  }
+  function moveRoom(x) {
+    roomX = x;
+    scene.style.setProperty('--room-x', x + 'px');
+    if (swipePreview) swipePreview.element.style.setProperty('--room-x', (x + swipePreview.direction * swipePreview.width) + 'px');
+  }
+  function animateRoom(to, version) {
+    const from = roomX, start = performance.now(), duration = reduce ? 0 : 300;
+    return new Promise(resolve => {
+      const step = now => {
+        if (version !== switchVersion) { resolve(false); return; }
+        const t = duration ? clamp((now - start) / duration, 0, 1) : 1;
+        moveRoom(from + (to - from) * easeOut(t));
+        if (t < 1) requestAnimationFrame(step); else resolve(true);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  async function reboundRoom() {
+    if (!swipePreview) return;
+    swapping = true;
+    const version = ++switchVersion;
+    await animateRoom(0, version);
+    if (version === switchVersion) { resetRoomSwipe(); swapping = false; }
+  }
+  async function switchHome(id, direction) {
+    if (swapping || !ROOMS[id] || state !== 'home' || target !== 1) return;
+    if (id === cur) { toast('你就在这里'); return; }
+    swapping = true;
+    const version = ++switchVersion;
+    closeMenus();
+    $('toast').classList.remove('show');
+    direction = direction || (HOMES.findIndex(h => h.id === id) > HOMES.findIndex(h => h.id === cur) ? 1 : -1);
+    previewRoom(id, direction);
+    try {
+      await prepareRoom(id);
+      if (version !== switchVersion || target !== 1) return;
+      await Promise.all([...swipePreview.element.querySelectorAll('img')].filter(img => img.getAttribute('src')).map(img => img.decode()));
+      if (version !== switchVersion || target !== 1) return;
+      if (!await animateRoom(-direction * swipePreview.width, version)) return;
+      cur = id;
+      scene.classList.add('sliding-in');
+      scene.style.setProperty('--room-x', '0px');
+      applyTheme(id);
+      renderHome(homeById(id));
+      scene.getBoundingClientRect();
+    } catch {
+      if (version === switchVersion) {
+        roomReady.delete(id);
+        await animateRoom(0, version);
+        if (version === switchVersion) toast('房间素材加载失败，请重试');
+      }
+    } finally {
+      if (version === switchVersion) { resetRoomSwipe(); swapping = false; }
+    }
+  }
+
+  // ---------- 半屏 ↔ 全屏 ----------
+  // p：0=半屏，1=全屏家，closedP=完全收起
+  let p = 0, H = 844, half = 200, closedP = -3.2, raf = 0, state = 'half', target = 0, homeOn = false;
+
+  function measure() {
+    if (swipePreview) {
+      ++switchVersion; swapping = false; resetRoomSwipe(); drag = null;
+      phone.classList.remove('dragging');
+    }
+    H = phone.clientHeight;
+    const W = phone.clientWidth;
+    half = Math.round(H * 0.237);
+    closedP = 1 - H / half;
+    phone.style.setProperty('--half', half + 'px');
+    phone.style.setProperty('--H', H + 'px');
+    const scale = Math.max(W / 390, H / 844);
+    phone.style.setProperty('--s', scale.toFixed(4));
+    phone.style.setProperty('--room-crop', Math.max(0, (390 - W / scale) / 2).toFixed(4) + 'px');
+    if (state === 'closed') p = closedP;
+    render();
+  }
+
+  function render() {
+    const pp = clamp(p, 0, 1);
+    phone.style.setProperty('--p', p.toFixed(4));
+    phone.style.setProperty('--pp', pp.toFixed(4));
+    phone.style.setProperty('--dim', (p < 0 ? clamp(1 - p / closedP, 0, 1) * .42 : .42).toFixed(3));
+    phone.classList.toggle('is-full', pp > .5);
+    if (!homeOn && pp > .4) setHome(true);
+    else if (homeOn && pp < .3) setHome(false);
+  }
+
+  function setHome(on) {
+    homeOn = on;
+    phone.classList.toggle('is-home', on);
+    if (!on) closeMenus();
+  }
+
+  function animateTo(to, dur, ease) {
+    cancelAnimationFrame(raf);
+    target = to;
+    const from = p, t0 = performance.now(), D = reduce ? 120 : dur;
+    const step = now => {
+      const t = clamp((now - t0) / D, 0, 1);
+      p = from + (to - from) * ease(t);
+      render();
+      if (t < 1) raf = requestAnimationFrame(step); else settle(to);
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  function settle(to) {
+    state = to >= 1 ? 'home' : to <= closedP + 1e-6 ? 'closed' : 'half';
+    phone.dataset.state = state;
+  }
+
+  function backToMine() {
+    ++switchVersion;
+    swapping = false;
+    resetRoomSwipe();
+    drag = null;
+    phone.classList.remove('dragging');
+    $('toast').classList.remove('show');
+    if (cur === 'me') return;
+    cur = 'me'; applyTheme('me'); renderHome(homeById('me'));
+  }
+  const goHome = () => animateTo(1, 760, easeInOut);
+  function visitFriend(id) {
+    experience.close();
+    if (state === 'home') { if (id !== cur) switchHome(id); return; }
+    goHome();
+    setTimeout(() => switchHome(id), reduce ? 240 : 820);
+  }
+  const goHalf = () => { backToMine(); animateTo(0, state === 'closed' ? 460 : 620, state === 'closed' ? easeOut : easeInOut); };
+  const close = () => { backToMine(); animateTo(closedP, 380, easeOut); };
+
+  function switchAdjacentHome(direction) {
+    if (state !== 'home' || target !== 1 || swapping) return;
+    switchHome(adjacentHome(direction), direction);
+  }
+
+  // 跟手拖拽
+  let drag = null, suppress = false;
+  sheet.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || !e.isPrimary || state === 'closed' || swapping || e.target.closest('.strip,.room-actions,.h-top,.room-tools,.menu')) return;
+    cancelAnimationFrame(raf);
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, p0: p, axis: null,
+      canSwipe: state === 'home' && p >= .99 && target === 1 && !swapping,
+      samples: [[e.timeStamp, e.clientY]] };
+  });
+  window.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.axis) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.abs(dx) > Math.abs(dy) * 1.2) drag.axis = 'x';
+      else if (Math.abs(dy) > Math.abs(dx) * 1.2) drag.axis = 'y';
+      else return;
+      if (drag.axis === 'y') phone.classList.add('dragging');
+      closeMenus();
+    }
+    if (drag.axis === 'x') {
+      if (drag.canSwipe) {
+        const direction = dx < 0 ? 1 : -1;
+        previewRoom(adjacentHome(direction), direction);
+        moveRoom(clamp(dx, -phone.clientWidth, phone.clientWidth));
+      }
+      return;
+    }
+    let np = drag.p0 - dy / half;
+    if (np > 1) np = 1 + (np - 1) * .25;
+    p = clamp(np, closedP, 1.12);
+    render();
+    drag.samples.push([e.timeStamp, e.clientY]);
+    if (drag.samples.length > 6) drag.samples.shift();
+  });
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    phone.classList.remove('dragging');
+    if (!d.axis) { if (Math.abs(p - target) > .001) animateTo(target, 420, easeOut); return; }
+    suppress = true; setTimeout(() => suppress = false, 60);
+    if (e.type === 'pointercancel') {
+      if (d.axis === 'x') reboundRoom();
+      else animateTo(target, 420, easeOut);
+      return;
+    }
+    if (d.axis === 'x') {
+      const dx = e.clientX - d.x0;
+      if (d.canSwipe && Math.abs(dx) >= Math.max(44, phone.clientWidth * .14)) {
+        switchAdjacentHome(dx < 0 ? 1 : -1);
+      } else reboundRoom();
+      if (Math.abs(p - target) > .001) animateTo(target, 420, easeOut);
+      return;
+    }
+    const a = d.samples[0], b = d.samples[d.samples.length - 1];
+    const v = b[0] > a[0] ? -(b[1] - a[1]) / (b[0] - a[0]) : 0;
+    let to;
+    if (d.p0 >= .99) to = (p < .82 || v < -.45) ? 0 : 1;
+    else if (p > .22 || v > .45) to = 1;
+    else if (p < -.3 || v < -.6) to = closedP;
+    else to = 0;
+    if (to < 1) backToMine();
+    animateTo(to, clamp(280 + Math.abs(to - p) * 360, 260, 620), easeOut);
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  sheet.addEventListener('click', e => { if (suppress) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+  // 触控板 / 滚轮
+  let acc = 0, lock = 0, idle = 0;
+  sheet.addEventListener('wheel', e => {
+    if (e.target.closest('.strip') && Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    clearTimeout(idle); idle = setTimeout(() => acc = 0, 200);
+    if (performance.now() < lock) return;
+    acc += e.deltaY;
+    const fire = fn => { fn(); acc = 0; lock = performance.now() + 900; };
+    if (acc > 50 && state === 'half') fire(goHome);
+    else if (acc < -50 && state === 'home') fire(goHalf);
+    else if (acc < -50 && state === 'half') fire(close);
+  }, { passive: false });
+
+  document.addEventListener('keydown', e => {
+    if (experience.isOpen()) return;
+    if (!$('photo-overlay').hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); closePhoto(); }
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        (document.activeElement === $('save-photo') ? $('close-photo') : $('save-photo')).focus();
+      }
+      return;
+    }
+    if (e.key === 'ArrowUp') { e.preventDefault(); state === 'closed' ? goHalf() : goHome(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (state === 'home') goHalf(); else if (state === 'half') close(); }
+    if (e.key === 'Escape') { if (state === 'home') goHalf(); else if (state === 'half') close(); }
+    if (state === 'home' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      e.preventDefault();
+      switchAdjacentHome(e.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+
+  // ---------- 点击 ----------
+  $('enterHome').addEventListener('click', goHome);
+  $('back').addEventListener('click', goHalf);
+  $('openSheet').addEventListener('click', goHalf);
+  $('dim').addEventListener('click', close);
+  $('room-actions').addEventListener('click', e => {
+    const button = e.target.closest('[data-action]');
+    if (!button || swapping) return;
+    e.stopPropagation();
+    closeMenus();
+    experience.run(button.dataset.action, cur);
+  });
+  $('room-tools').addEventListener('click', e => {
+    const button = e.target.closest('[data-tool]');
+    if (!button || swapping || drag || state !== 'home') return;
+    closeMenus();
+    experience.run(button.dataset.tool, cur);
+  });
+
+  let photoData = '', photoName = '', photoBusy = false;
+  function closePhoto() {
+    $('photo-overlay').hidden = true;
+    sheet.inert = false;
+    document.querySelector('.profile').inert = false;
+    $('take-photo').focus({ preventScroll:true });
+  }
+  function showPhoto(h, story) {
+    growth.emit('photo', h.id, h.mine ? experience.getHome(h).visitors.map(v => v.id).filter(Boolean) : undefined);
+    $('photo-preview').src = photoData;
+    $('photo-preview').alt = story ? h.title+'当前画面与'+story.title+'。'+story.paragraphs.join('')+'。'+story.note : h.title+(h.away ? '到访照' : '合影');
+    $('photo-title').textContent = story ? '今日新春留念' : h.away ? '主人不在，留一张到访照' : growth.photoTitle(h.id) || '我们的合影';
+    $('photo-overlay').dataset.story = String(!!story);
+    $('photo-hint').hidden = !story;
+    $('save-photo').textContent = story ? '保存照片与故事' : '保存照片';
+    $('photo-overlay').hidden = false;
+    $('photo-scroll').scrollTop = 0;
+    sheet.inert = true; document.querySelector('.profile').inert = true;
+    $('save-photo').focus();
+  }
+  $('take-photo').addEventListener('click', async e => {
+    e.stopPropagation();
+    if (swapping || drag || photoBusy || state !== 'home') return;
+    photoBusy = true;
+    const id = cur, version = switchVersion, h = homeById(id);
+    let frozen;
+    closeMenus();
+    try {
+      const story = id === 'haodaer' ? keepsake.today() : null;
+      if (story || id === 'xiaomei') frozen = keepsake.freezeScene(scene);
+      scene.dataset.residentPaused = 'true';
+      await prepareRoom(id);
+      if (frozen) {
+        const screenshot = await frozen.capture();
+        if (cur !== id || switchVersion !== version || state !== 'home' || target !== 1 || drag) return;
+        photoData = story ? keepsake.compose(screenshot,story) : screenshot.toDataURL('image/png');
+        photoName = story ? `新春团圆-${story.day}-照片与故事.png` : `${h.title}-和Q崽的合影.png`;
+        showPhoto(h,story);
+        return;
+      }
+      const images = [...scene.querySelectorAll('.room-background.visible,.room-prop,.char:not([hidden]) img')];
+      await Promise.all(images.map(img => img.decode()));
+      if (cur !== id || switchVersion !== version || state !== 'home' || target !== 1 || drag) return;
+      const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+      const width = phone.clientWidth, height = phone.clientHeight;
+      canvas.width = width * 2; canvas.height = height * 2;
+      ctx.scale(2, 2);
+      ctx.fillStyle = ROOMS[id].color; ctx.fillRect(0, 0, width, height);
+      const scale = Number.parseFloat(getComputedStyle(phone).getPropertyValue('--s'));
+      ctx.save();
+      ctx.translate(width / 2 - 195 * scale, height - 844 * scale); ctx.scale(scale, scale);
+      ctx.drawImage(scene.querySelector('.room-background.visible'), 0, 0, 390, 844);
+      scene.querySelectorAll('.room-prop').forEach(img => {
+        const w = parseFloat(img.style.width);
+        ctx.drawImage(img, parseFloat(img.style.left), parseFloat(img.style.top), w, w * img.naturalHeight / img.naturalWidth);
+      });
+      scene.querySelectorAll('.char:not([hidden])').forEach(el => {
+        const img = el.querySelector('img'), style = getComputedStyle(el);
+        const x = parseFloat(style.left), y = parseFloat(style.top), boxWidth = parseFloat(style.width), boxHeight = parseFloat(style.height);
+        const imageHeight = boxHeight * (parseFloat(style.getPropertyValue('--character-scale')) || 1);
+        const imageWidth = imageHeight * img.naturalWidth / img.naturalHeight;
+        ctx.save();
+        ctx.translate(x + boxWidth / 2, y + boxHeight / 2);
+        if (el.dataset.sleeping === 'true' || el.dataset.pose === 'sleep') ctx.rotate(-75 * Math.PI / 180);
+        else if (el.dataset.pose === 'together') {
+          ctx.translate(0, boxHeight / 2);
+          ctx.rotate((el.dataset.self === 'true' ? 5 : -5) * Math.PI / 180);
+          ctx.translate(0, -boxHeight / 2);
+        } else if (el.dataset.pose === 'rest') ctx.translate(0,12);
+        if (el.dataset.resident === 'walk' && style.getPropertyValue('--resident-facing').trim() === '-1') ctx.scale(-1,1);
+        ctx.drawImage(img, -imageWidth / 2, boxHeight / 2 - imageHeight, imageWidth, imageHeight);
+        ctx.restore();
+        if (el.dataset.covered === 'true') {
+          ctx.fillStyle = '#c6d7ee';
+          ctx.fillRect(x+12,y+85,110,52);
+        }
+      });
+      ctx.restore();
+      const gradient = ctx.createLinearGradient(0, height - 150, 0, height);
+      gradient.addColorStop(0, 'transparent'); gradient.addColorStop(1, 'rgba(20,30,50,.65)');
+      ctx.fillStyle = gradient; ctx.fillRect(0, height - 150, width, 150);
+      ctx.fillStyle = '#fff'; ctx.font = '600 18px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(h.away ? '来过你的小天地' : '把相聚留在这一刻', 24, height - 48);
+      ctx.font = '11px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(h.title + ' · QQ秀', 24, height - 26);
+      photoData = canvas.toDataURL('image/png'); photoName = h.title + (h.away ? '-到访照.png' : '-合影.png');
+      showPhoto(h);
+    } catch { toast('留念暂时没拍好，请重试'); }
+    finally { frozen?.dispose(); photoBusy = false; delete scene.dataset.residentPaused; }
+  });
+  $('close-photo').addEventListener('click', closePhoto);
+  $('photo-overlay').addEventListener('click', e => { if (e.target === e.currentTarget) closePhoto(); });
+  $('save-photo').addEventListener('click', () => {
+    if (!photoData) return;
+    const link = document.createElement('a'); link.href = photoData; link.download = photoName; link.click();
+    toast('照片已生成，请查看浏览器下载');
+  });
+  $('strip').addEventListener('click', e => {
+    const t = e.target.closest('.thumb'); if (!t) return;
+    e.stopPropagation();
+    if (t.dataset.id) switchHome(t.dataset.id); else if (!swapping) experience.run('invite', cur);
+  });
+
+  let toastTimer = 0;
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  function closeMenus() { document.querySelectorAll('.menu.open').forEach(m => m.classList.remove('open')); }
+  document.querySelectorAll('.char').forEach(c => {
+    const open = e => {
+      e.stopPropagation();
+      const anchor = $('m-' + c.dataset.slot), m = anchor.firstElementChild;
+      resident.updateMenu(scene,c.dataset.slot);
+      if (!m.children.length) return;
+      const was = m.classList.contains('open');
+      closeMenus();
+      if (!was) {
+        const bounds = scene.getBoundingClientRect(), scale = bounds.width / 390;
+        const navigationTop = ($('strip').closest('.h-bottom').getBoundingClientRect().top - bounds.top) / scale;
+        const limit = navigationTop - m.offsetHeight - 14;
+        anchor.style.top = Math.min(parseFloat(anchor.style.top), limit) + 'px';
+        m.classList.add('open');
+      }
+    };
+    c.addEventListener('click', open);
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); } });
+  });
+  scene.addEventListener('click', e => {
+    const b = e.target.closest('[data-person-action]');
+    if (b && !swapping) {
+      e.stopPropagation(); closeMenus();
+      experience.run(b.dataset.personAction, cur, b.dataset.slot);
+      return;
+    }
+    closeMenus();
+  });
+
+  window.addEventListener('resize', measure);
+  applyTheme('me');
+  measure();
+  renderHome(homeById('me'));
+  settle(0);
+  setTimeout(() => growth.emit('login', 'me'), 900);
+  HOMES.forEach(({ id }) => prepareRoom(id).catch(() => roomReady.delete(id)));
+})();
+</script>
 </body>
 </html>

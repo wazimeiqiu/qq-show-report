@@ -1,0 +1,24 @@
+{
+  "source": "../boy-sweater.png",
+  "method": "original cutout with simple leg warping",
+  "actions": [
+    {
+      "name": "idle",
+      "frame_size": [
+        384,
+        384
+      ],
+      "frames": 18,
+      "fps": 12
+    },
+    {
+      "name": "walk",
+      "frame_size": [
+        384,
+        384
+      ],
+      "frames": 12,
+      "fps": 12
+    }
+  ]
+}
