@@ -11,10 +11,13 @@
 .phone:has(.tree-fullscreen.open) .toast,.phone.tree-open .toast{opacity:0!important;pointer-events:none!important;visibility:hidden!important}
 .tree-fs-bg{position:absolute;inset:0;
   background:radial-gradient(ellipse 75% 55% at 50% 70%,rgba(120,140,185,.13),transparent 72%),
-             radial-gradient(ellipse 40% 30% at 16% 20%,rgba(90,150,180,.06),transparent 70%),
-             radial-gradient(ellipse 40% 30% at 84% 20%,rgba(160,170,190,.05),transparent 70%),#f4f6fa}
+             radial-gradient(ellipse 40% 30% at 16% 20%,rgba(198,116,116,.07),transparent 70%),
+             radial-gradient(ellipse 40% 30% at 84% 20%,rgba(208,112,98,.08),transparent 70%),#faf6f3}
 .tree-fs-bg::before{content:'';position:absolute;inset:0;opacity:.32;
   background-image:linear-gradient(rgba(90,100,140,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(90,100,140,.08) 1px,transparent 1px);background-size:32px 32px}
+.tree-fs-bg::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='%23cf7a86'%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3Ccircle cx='41' cy='22' r='8'/%3E%3Ccircle cx='38' cy='38' r='8'/%3E%3Ccircle cx='22' cy='38' r='8'/%3E%3Ccircle cx='19' cy='22' r='8'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23f5d6a8'/%3E%3C/g%3E%3C/svg%3E") 18px 118px/58px 58px no-repeat,
+             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='%23cf7a86'%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3Ccircle cx='41' cy='22' r='8'/%3E%3Ccircle cx='38' cy='38' r='8'/%3E%3Ccircle cx='22' cy='38' r='8'/%3E%3Ccircle cx='19' cy='22' r='8'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23f5d6a8'/%3E%3C/g%3E%3C/svg%3E") calc(100% - 22px) 168px/46px 46px no-repeat}
 .tree-fs-head{position:absolute;left:0;right:0;top:0;z-index:34;display:flex;align-items:center;gap:10px;padding:calc(var(--top,44px) + 10px) 18px 10px;color:#3b3a5c;pointer-events:none}
 .tree-fs-head>*{pointer-events:auto}
 .tree-fs-head[hidden],.tree-fs-detail[hidden]{display:none}
