@@ -77,7 +77,7 @@ window.createTreeFullscreen = function ({ growth, toast }) {
   function path(from, to, color, on, kid) {
     const mx = (from.x + to.x) / 2, my = (from.y + to.y) / 2 - 10;
     const len = Math.hypot(to.x - from.x, to.y - from.y) + 30;
-    const stroke = on ? '#bcc4d6' : '#d4dae6';
+    const stroke = on ? '#d8b98a' : '#e2d2bb';
     return `<path class="world-line${kid ? ' kid-line' : ''}${on ? ' on' : ''}" d="M ${from.x} ${from.y} Q ${mx} ${my} ${to.x} ${to.y}" stroke="${stroke}" style="--len:${len}"/>`;
   }
   function kidsPos(node) {
@@ -95,12 +95,30 @@ window.createTreeFullscreen = function ({ growth, toast }) {
     put(far, 296, 24);              // 远列：更外、上下错开，像树枝分叉
     return out;
   }
+  /* 连线上的小挂饰：梅花 / 小灯笼，位置压在贝塞尔曲线上，随画幅一起缩放 */
+  const PLUM = `<g fill="#e9b6c4"><circle cx="0" cy="-8" r="6.5"/><circle cx="7.6" cy="-2.5" r="6.5"/><circle cx="4.7" cy="6.5" r="6.5"/><circle cx="-4.7" cy="6.5" r="6.5"/><circle cx="-7.6" cy="-2.5" r="6.5"/></g><circle r="2.8" fill="#f6d68a"/>`;
+  const LANTERN = `<line x1="0" y1="-13" x2="0" y2="-8" stroke="#d9a45c" stroke-width="1.2"/><ellipse cx="0" cy="-1" rx="6.5" ry="8" fill="#f0c074" stroke="#dc9f4f" stroke-width="1"/><path d="M-6.5 -1 H6.5 M0 -9 V7" stroke="#dc9f4f" stroke-width=".9"/><line x1="0" y1="7" x2="0" y2="13" stroke="#d9a45c" stroke-width="1.4"/>`;
+  function bezier(from, to, t) {
+    const mx = (from.x + to.x) / 2, my = (from.y + to.y) / 2 - 10;
+    const u = 1 - t;
+    return { x: u * u * from.x + 2 * u * t * mx + t * t * to.x,
+             y: u * u * from.y + 2 * u * t * my + t * t * to.y };
+  }
+  function lineDecor(from, to, i) {
+    const t = 0.52 + (i % 3) * 0.05;
+    const p = bezier(from, to, t);
+    const inner = i % 2 === 0 ? PLUM : LANTERN;
+    return `<g class="world-decor" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" opacity=".8">${inner}</g>`;
+  }
+
   function worldLines() {
     let s = '';
     BRANCHES.forEach(b => {
       const rc = b.key === 'personal' ? '#bdb1dd' : '#a7c6bb';
-      b.nodes.forEach(n => {
-        s += path(HUMAN_ORIGIN, n, rc, nodeState(n) === 'unlocked', false);
+      b.nodes.forEach((n, i) => {
+        const unlocked = nodeState(n) === 'unlocked';
+        s += path(HUMAN_ORIGIN, n, rc, unlocked, false);
+        s += lineDecor(HUMAN_ORIGIN, n, i);
       });
     });
     openKeys.forEach(key => {
